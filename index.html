@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Subscription & Agent Cost Calculator · Passband Labs</title>
+    <meta
+      name="description"
+      content="Add the AI plans and API spend you pay for across accounts. See monthly and yearly spend, overlapping tools, and cost per hour saved. Import CSV or JSON usage data. Runs in your browser."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="canonical" href="https://ai-cost-calculator.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Passband Labs" />
+    <meta property="og:title" content="AI Subscription &amp; Agent Cost Calculator · Passband Labs" />
+    <meta property="og:description" content="Add the AI plans and API spend you pay for across accounts. See monthly and yearly spend, overlapping tools, and cost per hour saved. Runs in your browser." />
+    <meta property="og:url" content="https://ai-cost-calculator.vercel.app/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="./microtools.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI Subscription & Agent Cost Calculator",
+        "url": "https://ai-cost-calculator.vercel.app/",
+        "description": "Add the AI plans and API spend you pay for across accounts. See monthly and yearly spend, overlapping tools, and cost per hour saved.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Passband Labs"
+        }
+      }
+    </script>
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#stack">Skip to your stack</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <p class="kicker">
+          <span class="kicker-tick" aria-hidden="true"></span>
+          Passband Labs
+        </p>
+        <p class="header-meta">Runs in your browser. No account.</p>
+      </div>
+      <nav class="site-nav" aria-label="Calculators">
+        <div class="wrap nav-row">
+          <a href="./index.html" aria-current="page">Full Stack</a>
+          <a href="./ai-coding-stack-cost.html">Coding Stack</a>
+          <a href="./api-vs-subscription.html">API vs Subscription</a>
+          <a href="./multi-agent-stack-cost.html">Multi-Agent Stack</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero wrap">
+        <svg
+          class="watermark hero-watermark"
+          viewBox="0 0 320 220"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <g fill="none" stroke="#161817" stroke-width="1.2">
+            <rect x="18" y="18" width="184" height="184" />
+            <rect x="34" y="34" width="152" height="152" />
+            <circle cx="110" cy="110" r="46" />
+            <path d="M142 142 L176 176" />
+            <path d="M214 58 H286" />
+            <path d="M214 78 H270" />
+            <path d="M214 98 H286" />
+            <path d="M214 142 H262" />
+            <path d="M214 162 H286" />
+            <path d="M214 182 H248" />
+            <path d="M18 18 H34 V34" />
+            <path d="M202 18 H186 V34" />
+            <path d="M18 202 H34 V186" />
+            <path d="M202 202 H186 V186" />
+          </g>
+          <text
+            x="214"
+            y="128"
+            fill="#161817"
+            font-family="Inter, sans-serif"
+            font-size="18"
+            font-weight="600"
+            letter-spacing="3"
+          >
+            PL
+          </text>
+        </svg>
+        <p class="kicker">
+          <span class="kicker-tick" aria-hidden="true"></span>
+          AI spend calculator
+        </p>
+        <h1>AI Subscription &amp; Agent Cost Calculator</h1>
+        <p class="lede">Pick the AI tools you pay for. See monthly and yearly spend, overlaps, and cost per hour saved.</p>
+      </section>
+
+      <div class="wrap layout">
+        <div class="stack-column">
+          <section id="stack" class="panel">
+            <div class="panel-head">
+              <h2>Choose your AI stack</h2>
+            </div>
+
+            <div id="provider-picker" class="provider-picker" aria-label="AI stack selector"></div>
+
+            <div class="stack-actions">
+              <button type="button" class="text-button" id="load-example">Load example stack</button>
+              <button type="button" class="text-button" id="toggle-custom" aria-expanded="false" aria-controls="custom-form">+ Custom tool</button>
+              <button type="button" class="text-button" id="toggle-import" aria-expanded="false" aria-controls="import-body">Import CSV / JSON</button>
+              <button type="button" class="text-button quiet" id="reset-stack" hidden>Clear stack</button>
+            </div>
+
+            <form id="custom-form" class="custom-form" autocomplete="off" hidden>
+              <h3>Add custom tool</h3>
+              <div class="custom-grid">
+                <label>
+                  Tool
+                  <input id="custom-tool" name="tool" type="text" maxlength="80" placeholder="Coding assistant, Voice API" required />
+                </label>
+                <label>
+                  Plan tier
+                  <input id="custom-plan" name="planTier" type="text" maxlength="40" placeholder="Pro, Team, Credits" />
+                </label>
+                <label>
+                  Monthly cost
+                  <input id="custom-cost" name="monthlyCost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" required />
+                </label>
+                <label>
+                  Category
+                  <select id="custom-category" name="category">
+                    <option>General Chat</option>
+                    <option>Coding</option>
+                    <option>Research</option>
+                    <option>API</option>
+                    <option>Local</option>
+                  </select>
+                </label>
+                <label>
+                  Hours saved / week
+                  <input id="custom-hours" name="hoursPerWeek" type="number" min="0" max="80" step="0.5" inputmode="decimal" value="4" />
+                </label>
+                <label>
+                  Account / workspace
+                  <input id="custom-account" name="account" type="text" maxlength="40" list="account-suggestions" placeholder="Personal" />
+                </label>
+                <div class="custom-submit">
+                  <button type="submit" class="button">Add tool</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="import-body" class="import-body" hidden>
+              <p class="note">
+                Drop or paste a Passband Labs CSV or JSON snapshot, an OpenAI, Anthropic,
+                Gemini or OpenRouter usage CSV, a simple tool,cost,category,account CSV,
+                or JSON from your AI assistant. Files stay in your browser.
+              </p>
+              <div id="drop-zone" class="drop-zone">
+                <p class="drop-title">Drag a .csv or .json file here</p>
+                <label class="button secondary file-button" for="file-input">Choose file</label>
+                <input type="file" id="file-input" accept=".csv,.json,text/csv,application/json" />
+              </div>
+              <label class="paste-label" for="import-paste">
+                Or paste CSV, JSON, or AI output
+                <textarea id="import-paste" class="import-paste" rows="4" spellcheck="false" placeholder="tool,cost,category,account"></textarea>
+              </label>
+              <div class="import-options">
+                <label class="check-label">
+                  <input type="checkbox" id="group-by-model" />
+                  Split API usage exports by model
+                </label>
+              </div>
+              <div class="action-row import-actions">
+                <button type="button" class="button" id="preview-import">Preview import</button>
+              </div>
+              <div id="import-preview-area" class="import-preview" hidden>
+                <p id="import-meta" class="mono import-meta"></p>
+                <div class="table-scroll">
+                  <table id="preview-table" class="data-table"></table>
+                </div>
+                <ul id="import-warnings" class="import-warnings"></ul>
+                <fieldset class="mode-fieldset">
+                  <legend>How should imported rows be applied?</legend>
+                  <label class="radio-label"><input type="radio" name="import-mode" value="merge" checked /> Merge: update matching rows and add new ones</label>
+                  <label class="radio-label"><input type="radio" name="import-mode" value="replace" /> Replace: imported rows become your stack</label>
+                </fieldset>
+                <div class="action-row">
+                  <button type="button" class="button" id="apply-import">Apply import</button>
+                  <button type="button" class="text-button" id="cancel-import">Cancel</button>
+                </div>
+              </div>
+              <p class="action-status" id="import-status" role="status"></p>
+            </div>
+
+            <div class="active-head" id="active-head" hidden>
+              <h3>Your stack <span class="mono count-pill" id="active-count"></span></h3>
+            </div>
+            <div id="active-list" class="active-list"></div>
+            <p id="empty-active" class="empty-state">
+              Select the AI tools you use above, load an example stack, or import a CSV/JSON export.
+            </p>
+          </section>
+
+          <details class="panel method-panel">
+            <summary>How verdicts work</summary>
+            
+            <p>
+              Cost per hour saved is the monthly cost (the monthly equivalent
+              for yearly billing) divided by hours saved per week times 4.33. Free tools stay Keep. A paid tool with no hours
+              saved is Cut. If two or more paid tools share a category, the best
+              value on the same account can stay Keep. The others are Review / Downgrade or Cut. The overlap notes also flag paying for two or more all-in-one suites, and a standalone coding tool paid for alongside another coding tool or a suite that already includes coding.
+              These are decision aids, not financial advice.
+            </p>
+          </details>
+        </div>
+
+        <aside class="summary-column">
+          <section class="panel summary-panel marked" aria-live="polite">
+            <span class="reg-mark tl" aria-hidden="true"></span>
+            <span class="reg-mark tr" aria-hidden="true"></span>
+            <span class="reg-mark bl" aria-hidden="true"></span>
+            <span class="reg-mark br" aria-hidden="true"></span>
+            <svg
+              class="watermark summary-watermark"
+              viewBox="0 0 180 180"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <g fill="none" stroke="#2E5E4E" stroke-width="1.4">
+                <rect x="16" y="16" width="148" height="148" />
+                <circle cx="78" cy="86" r="34" />
+                <path d="M102 110 L128 136" />
+                <path d="M118 48 H150" />
+                <path d="M118 64 H142" />
+                <path d="M118 80 H150" />
+              </g>
+            </svg>
+            <p class="kicker">
+              <span class="kicker-tick" aria-hidden="true"></span>
+              Live usage dashboard
+            </p>
+            <div id="account-filters" class="filter-pills" role="group" aria-label="Filter by account"></div>
+            <div class="stat-grid">
+              <div>
+                <p class="stat-label">Monthly total</p>
+                <p class="stat-value" id="stat-monthly">$0</p>
+              </div>
+              <div>
+                <p class="stat-label">Annual total</p>
+                <p class="stat-value" id="stat-annual">$0</p>
+              </div>
+              <div>
+                <p class="stat-label">Hours saved / month</p>
+                <p class="stat-value" id="stat-hours">0</p>
+              </div>
+              <div>
+                <p class="stat-label">Cost per hour saved</p>
+                <p class="stat-value" id="stat-rate">—</p>
+              </div>
+            </div>
+
+            <p id="type-split" class="type-split mono" hidden></p>
+
+            <div id="overlap-box" class="overlap-box" hidden></div>
+
+            <div id="account-breakdown" class="account-breakdown" hidden></div>
+
+            <div class="verdict-row" id="verdict-row" hidden>
+              <span class="badge keep" id="count-keep">Keep 0</span>
+              <span class="badge review" id="count-review">Review 0</span>
+              <span class="badge cut" id="count-cut">Cut 0</span>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="button secondary" id="copy-audit">
+                Copy AI audit prompt
+              </button>
+              <button type="button" class="button secondary" id="export-csv">
+                Export Notion CSV
+              </button>
+              <button type="button" class="button secondary" id="export-json">
+                Export JSON snapshot
+              </button>
+            </div>
+            <p class="action-status" id="action-status" role="status"></p>
+            
+          </section>
+
+          <section class="panel funnel-panel marked">
+            <span class="reg-mark tl" aria-hidden="true"></span>
+            <span class="reg-mark tr" aria-hidden="true"></span>
+            <span class="reg-mark bl" aria-hidden="true"></span>
+            <span class="reg-mark br" aria-hidden="true"></span>
+            <p class="kicker">
+              <span class="kicker-tick" aria-hidden="true"></span>
+              Passband Labs
+            </p>
+            <h2>Keep a running record</h2>
+            <ul class="funnel-list">
+              <li>
+                <a
+                  href="https://passbandlabs.gumroad.com/l/dldrdm"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Get the tracker · $9</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://passbandlabs.gumroad.com/l/vnsos"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Get the Pro Bundle · $24</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://broken-engineer-73f.notion.site/AI-Agent-Command-Center-Lite-43ddfccc8b7b80ccbaefc63c8b94440d"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Start free in Notion</a
+                >
+              </li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>Passband Labs</p>
+      <p>Preset prices checked Dec 2026 — click any price to match your bill. Your data stays in your browser.</p>
+    </footer>
+
+    <script src="./data/pricing.fallback.js"></script>
+    <script src="./pricing-client.js"></script>
+    <script src="./analytics.js"></script>
+    <script type="module" src="./app.js"></script>
+      <datalist id="account-suggestions">
+      <option value="Personal"></option>
+      <option value="Work / Client"></option>
+      <option value="Side Project"></option>
+    </datalist>
+  </body>
+</html>
