@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Coding Stack Cost Calculator &amp; Overlap Checker · Passband Labs</title>
+  <meta name="description" content="Calculate monthly and annual spend on AI coding assistants, detect redundant subscriptions, and compute break-even billable hours." />
+  <link rel="canonical" href="https://ai-cost-calculator.vercel.app/ai-coding-stack-cost.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI Coding Stack Cost Calculator &amp; Overlap Checker · Passband Labs" />
+  <meta property="og:description" content="Calculate monthly and annual spend on AI coding assistants, detect redundant subscriptions, and compute break-even billable hours." />
+  <meta property="og:url" content="https://ai-cost-calculator.vercel.app/ai-coding-stack-cost.html" />
+  <meta property="og:site_name" content="Passband Labs" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./microtools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AI Coding Stack Cost Calculator & Overlap Checker",
+    "url": "https://ai-cost-calculator.vercel.app/ai-coding-stack-cost.html",
+    "description": "Calculate monthly and annual spend on AI coding assistants, detect redundant subscriptions, and compute break-even billable hours.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Passband Labs"
+    }
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#tool-main">Skip to calculator</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <p class="kicker">
+      <span class="kicker-tick" aria-hidden="true"></span>
+      <a href="./index.html" class="brand-link">Passband Labs</a>
+    </p>
+    <p class="header-meta">Runs in your browser. No account.</p>
+  </div>
+  <nav class="site-nav" aria-label="Calculators">
+    <div class="wrap nav-row">
+      <a href="./index.html">Full Stack</a>
+      <a href="./ai-coding-stack-cost.html" aria-current="page">Coding Stack</a>
+      <a href="./api-vs-subscription.html">API vs Subscription</a>
+      <a href="./multi-agent-stack-cost.html">Multi-Agent Stack</a>
+    </div>
+  </nav>
+</header>
+
+<main id="tool-main" class="wrap">
+  <section class="hero">
+    <h1>AI coding stack cost &amp; overlap checker</h1>
+    <p class="lede">Select the AI coding plans and API spend you pay for. See monthly and annual cost, overlapping tools, and the billable hours needed to break even.</p>
+  </section>
+
+  <div class="layout">
+    <div class="stack-col">
+      <!-- TOOL SELECTION PANEL -->
+      <section class="panel marked" aria-labelledby="heading-coding-plans">
+        <span class="reg-mark tl" aria-hidden="true">+</span>
+        <span class="reg-mark tr" aria-hidden="true">+</span>
+        <span class="reg-mark bl" aria-hidden="true">+</span>
+        <span class="reg-mark br" aria-hidden="true">+</span>
+        <div class="panel-head">
+          <h2 id="heading-coding-plans">1. Coding Subscriptions &amp; Agents</h2>
+          <span class="fine-print">Check active tools · edit $/mo if grandfathered</span>
+        </div>
+
+        <div class="mt-tool-grid" id="tool-grid">
+          <!-- Item 1: Claude Pro -->
+          <div class="mt-tool-card" data-tool-id="claude-pro" data-provider="anthropic" data-category="terminal-agent" data-tier="20">
+            <label class="mt-tool-label">
+              <input type="checkbox" class="mt-tool-check" id="chk-claude-pro" checked />
+              <span class="mt-tool-name">Claude Code via Claude Pro</span>
+            </label>
+            <div class="mt-tool-meta">
+              <span class="fine-print">Anthropic · Terminal &amp; web</span>
+              <div class="mt-tool-price-wrap">
+                <span class="mono">$</span>
+                <input type="number" class="mt-price-input" id="price-claude-pro" value="20" min="0" step="1" aria-label="Claude Pro monthly price" />
+                <span class="fine-print">/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: Claude Max 5x -->
+          <div class="mt-tool-card" data-tool-id="claude-max-5x" data-provider="anthropic" data-category="terminal-agent" data-tier="100">
+            <label class="mt-tool-label">
+              <input type="checkbox" class="mt-tool-check" id="chk-claude-max-5x" />
+              <span class="mt-tool-name">Claude Code via Claude Max</span>
+            </label>
+            <div class="mt-tool-meta">
+              <span class="fine-print">Anthropic · Max, $100/mo</span>
+              <div class="mt-tool-price-wrap">
+                <span class="mono">$</span>
+                <input type="number" class="mt-price-input" id="price-claude-max-5x" value="100" min="0" step="1" aria-label="Claude Max 5x monthly price" />
+                <span class="fine-print">/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3: Claude Max 20x -->
+          <div class="mt-tool-card" data-tool-id="claude-max-20x" data-provider="anthropic" data-category="terminal-agent" data-tier="200">
+            <label class="mt-tool-label">
+              <input type="checkbox" class="mt-tool-check" id="chk-claude-max-20x" />
+              <span class="mt-tool-name">Claude Code via Claude Ultra</span>
+            </label>
+            <div class="mt-tool-meta">
+              <span class="fine-print">Anthropic · Ultra, $200/mo</span>
+              <div class="mt-tool-price-wrap">
+                <span class="mono">$</span>
+                <input type="number" class="mt-price-input" id="price-claude-max-20x" value="200" min="0" step="1" aria-label="Claude Max 20x monthly price" />
+                <span class="fine-print">/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4: ChatGPT Plus -->
+          <div class="mt-tool-card" data-tool-id="chatgpt-plus" data-provider="openai" data-category="cloud-agent" data-tier="20">
+            <label class="mt-tool-label">
+              <input type="checkbox" class="mt-tool-check" id="chk-chatgpt-plus" />
+              <span class="mt-tool-name">OpenAI Codex via ChatGPT Plus</span>
+            </label>
+            <div class="mt-tool-meta">
+              <span class="fine-print">OpenAI · Web &amp; canvas</span>
+              <div class="mt-tool-price-wrap">
+                <span class="mono">$</span>
+                <input type="number" class="mt-price-input" id="price-chatgpt-plus" value="20" min="0" step="1" aria-label="ChatGPT Plus monthly price" />
+                <span class="fine-print">/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5: ChatGPT Pro -->
+          <div class="mt-tool-card" data-tool-id="chatgpt-pro" data-provider="openai" data-category="cloud-agent" data-tier="100">
+            <label class="mt-tool-label">
+              <input type="checkbox" class="mt-tool-check" id="chk-chatgpt-pro" />
+              <span class="mt-tool-name">OpenAI Codex via ChatGPT Pro</span>
+            </label>
+            <div class="mt-tool-meta">
+              <span class="fine-print">OpenAI · Pro range $100–$500</span>
+              <div class="mt-tool-price-wrap">
+                <span class="mono">$</span>
+                <input type="number" class="mt-price-input" id="price-chatgpt-pro" value="100" min="0" step="1" aria-label="ChatGPT Pro monthly price" />
+                <span class="fine-print">/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6: GitHub Copilot Pro -->
+          <div class="mt-tool-card" data-tool-id="copilot-pro" data-provider="github" data-category="ide-copilot" data-tier="10">
+            <label class="mt-tool-label">
+              <input type="checkbox" class="mt-tool-check" id="chk-copilot-pro" checked />
+              <span class="mt-tool-name">GitHub Copilot Pro</span>
+            </label>
+            <div class="mt-tool-meta">
+              <span class="fine-print">GitHub · Editor auto-complete &amp; chat</span>
+              <div class="mt-tool-price-wrap">
+                <span class="mono">$</span>
+                <input type="number" class="mt-price-input" id="price-copilot-pro" value="10" min="0" step="1" aria-label="GitHub Copilot Pro monthly price" />
+                <span class="fine-print">/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 7: GitHub Copilot Pro+ -->
+          <div class="mt-tool-card" data-tool-id="copilot-prop" data-provider="github" data-category="ide-copilot" data-tier="39">
+            <label class="mt-tool-label">
+              <input type="checkbox" class="mt-tool-check" id="chk-copilot-prop" />
+              <span class="mt-tool-name">GitHub Copilot Pro+</span>
+            </label>
+            <div class="mt-tool-meta">
+              <span class="fine-print">GitHub · Multi-model switcher &amp; review</span>
+              <div class="mt-tool-price-wrap">
+                <span class="mono">$</span>
+                <input type="number" class="mt-price-input" id="price-copilot-prop" value="39" min="0" step="1" aria-label="GitHub Copilot Pro+ monthly price" />
+                <span class="fine-print">/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-tool-card" data-tool-id="copilot-max" data-provider="github" data-category="ide-copilot" data-tier="100">
+            <label class="mt-tool-label">
+              <input type="checkbox" class="mt-tool-check" id="chk-copilot-max" />
+              <span class="mt-tool-name">GitHub Copilot Max</span>
+            </label>
+            <div class="mt-tool-meta">
+              <span class="fine-print">GitHub · Highest Copilot tier</span>
+              <div class="mt-tool-price-wrap">
+                <span class="mono">$</span>
+                <input type="number" class="mt-price-input" id="price-copilot-max" value="100" min="0" step="1" aria-label="GitHub Copilot Max monthly price" />
+                <span class="fine-print">/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 8: Windsurf Pro -->
+          <div class="mt-tool-card" data-tool-id="windsurf-pro" data-provider="windsurf" data-category="ai-ide" data-tier="20">
+            <label class="mt-tool-label">
+              <input type="checkbox" class="mt-tool-check" id="chk-windsurf-pro" />
+              <span class="mt-tool-name">Windsurf Pro</span>
+            </label>
+            <div class="mt-tool-meta">
+              <span class="fine-print">Codeium · Agentic IDE &amp; cascade flows</span>
+              <div class="mt-tool-price-wrap">
+                <span class="mono">$</span>
+                <input type="number" class="mt-price-input" id="price-windsurf-pro" value="20" min="0" step="1" aria-label="Windsurf Pro monthly price" />
+                <span class="fine-print">/mo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 9: Replit Core -->
+          <div class="mt-tool-card" data-tool-id="replit-core" data-provider="replit" data-category="cloud-ide" data-tier="20">
+            <label class="mt-tool-label">
+              <input type="checkbox" class="mt-tool-check" id="chk-replit-core" />
+              <span class="mt-tool-name">Replit Core</span>
+            </label>
+            <div class="mt-tool-meta">
+              <span class="fine-print">Replit · Cloud workspace &amp; autonomous agent</span>
+              <div class="mt-tool-price-wrap">
+                <span class="mono">$</span>
+                <input type="number" class="mt-price-input" id="price-replit-core" value="20" min="0" step="1" aria-label="Replit Core monthly price" />
+                <span class="fine-print">/mo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- API SPEND PANEL -->
+      <section class="panel marked" aria-labelledby="heading-api-spend">
+        <span class="reg-mark tl" aria-hidden="true">+</span>
+        <span class="reg-mark tr" aria-hidden="true">+</span>
+        <span class="reg-mark bl" aria-hidden="true">+</span>
+        <span class="reg-mark br" aria-hidden="true">+</span>
+        <div class="panel-head">
+          <h2 id="heading-api-spend">2. Direct Coding API Spend</h2>
+          <span class="fine-print">Pay-as-you-go tokens billed directly to your cards</span>
+        </div>
+
+        <div class="mt-inputs-grid">
+          <div class="mt-input-group">
+            <label for="api-anthropic" class="stat-label">Anthropic API (Claude Code / SDK)</label>
+            <div class="mt-input-affix">
+              <span class="mono">$</span>
+              <input type="number" id="api-anthropic" class="num" value="0" min="0" step="5" />
+              <span class="fine-print">/mo</span>
+            </div>
+            <p class="fine-print">Direct token billing for CLI/agents</p>
+          </div>
+
+          <div class="mt-input-group">
+            <label for="api-openai" class="stat-label">OpenAI API (Codex / Completions)</label>
+            <div class="mt-input-affix">
+              <span class="mono">$</span>
+              <input type="number" id="api-openai" class="num" value="0" min="0" step="5" />
+              <span class="fine-print">/mo</span>
+            </div>
+            <p class="fine-print">Direct API tokens for IDE plugins or scripts</p>
+          </div>
+
+          <div class="mt-input-group">
+            <label for="api-other" class="stat-label">Other Coding APIs (DeepSeek, Groq, OpenRouter)</label>
+            <div class="mt-input-affix">
+              <span class="mono">$</span>
+              <input type="number" id="api-other" class="num" value="0" min="0" step="5" />
+              <span class="fine-print">/mo</span>
+            </div>
+            <p class="fine-print">Self-hosted or proxy inference endpoints</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BREAK-EVEN PANEL -->
+      <section class="panel marked" aria-labelledby="heading-breakeven">
+        <span class="reg-mark tl" aria-hidden="true">+</span>
+        <span class="reg-mark tr" aria-hidden="true">+</span>
+        <span class="reg-mark bl" aria-hidden="true">+</span>
+        <span class="reg-mark br" aria-hidden="true">+</span>
+        <div class="panel-head">
+          <h2 id="heading-breakeven">3. Break-Even &amp; Solo Time ROI</h2>
+          <span class="fine-print">Compare software outlay against saved engineering time</span>
+        </div>
+
+        <div class="mt-inputs-grid">
+          <div class="mt-input-group">
+            <label for="input-hourly-rate" class="stat-label">Your Billable / Opportunity Rate</label>
+            <div class="mt-input-affix">
+              <span class="mono">$</span>
+              <input type="number" id="input-hourly-rate" class="num" value="100" min="1" step="5" />
+              <span class="fine-print">/hr</span>
+            </div>
+            <p class="fine-print">Solo contractor rate or internal engineering wage</p>
+          </div>
+
+          <div class="mt-input-group">
+            <label for="input-hours-saved" class="stat-label">Estimated Hours Saved per Month</label>
+            <div class="mt-input-affix">
+              <input type="number" id="input-hours-saved" class="num" value="6" min="0" step="0.5" />
+              <span class="fine-print">hrs/mo</span>
+            </div>
+            <p class="fine-print">Rough estimate across boilerplate, debugging, tests</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON TABLE -->
+      <section class="panel marked" aria-labelledby="heading-comparison">
+        <span class="reg-mark tl" aria-hidden="true">+</span>
+        <span class="reg-mark tr" aria-hidden="true">+</span>
+        <span class="reg-mark bl" aria-hidden="true">+</span>
+        <span class="reg-mark br" aria-hidden="true">+</span>
+        <div class="panel-head">
+          <h2 id="heading-comparison">Reference: AI Coding Plans Compared</h2>
+          <span class="fine-print">Standard direct pricing</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Tool / Plan</th>
+                <th scope="col">Included Coding Agent / IDE</th>
+                <th scope="col" class="num">Typical Price</th>
+                <th scope="col">Best Fit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">Claude Code (Pro)</td>
+                <td>CLI terminal agent + Claude 3.7 Sonnet web</td>
+                <td class="num mono" data-price-for="anthropic:pro">$20 / mo</td>
+                <td>Solo devs seeking deep refactoring in terminal</td>
+              </tr>
+              <tr>
+                <td class="mono">Claude Code (Max / Ultra)</td>
+                <td>High-volume CLI sessions</td>
+                <td class="num mono">$100–$200 / mo</td>
+                <td>Full-time autonomous coding loops without API keys</td>
+              </tr>
+              <tr>
+                <td class="mono">GitHub Copilot Pro</td>
+                <td>Editor inline completion + chat (VS Code, JetBrains)</td>
+                <td class="num mono" data-price-for="github-copilot:pro">$10 / mo</td>
+                <td>Frictionless real-time typing speedup</td>
+              </tr>
+              <tr>
+                <td class="mono">GitHub Copilot Pro+</td>
+                <td>Multi-model routing (Claude, GPT, Gemini) + PR reviews</td>
+                <td class="num mono" data-price-for="github-copilot:pro-plus">$39 / mo</td>
+                <td>Teams &amp; leads requiring cross-model validation</td>
+              </tr>
+              <tr>
+                <td class="mono">GitHub Copilot Max</td>
+                <td>Highest Copilot allowance</td>
+                <td class="num mono" data-price-for="github-copilot:max">$100 / mo</td>
+                <td>Daily agent use that still fits a flat seat</td>
+              </tr>
+              <tr>
+                <td class="mono">Windsurf Pro</td>
+                <td>Dedicated VS Code fork with Cascade flows</td>
+                <td class="num mono" data-price-for="windsurf:pro">$20 / mo</td>
+                <td>Developers who prefer multi-file agentic IDE panels</td>
+              </tr>
+              <tr>
+                <td class="mono">ChatGPT Plus / Pro</td>
+                <td>OpenAI Codex / Canvas reasoning &amp; o1 access</td>
+                <td class="num mono">$20–$500 / mo</td>
+                <td>Architecture brainstorming and edge-case debugging</td>
+              </tr>
+              <tr>
+                <td class="mono">Replit Core</td>
+                <td>Browser workspace, hosted deployment &amp; agent</td>
+                <td class="num mono" data-price-for="replit:core">$20 / mo</td>
+                <td>Rapid prototypes, webhook microservices, zero-config setups</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section class="panel marked" aria-labelledby="heading-faq">
+        <span class="reg-mark tl" aria-hidden="true">+</span>
+        <span class="reg-mark tr" aria-hidden="true">+</span>
+        <span class="reg-mark bl" aria-hidden="true">+</span>
+        <span class="reg-mark br" aria-hidden="true">+</span>
+        <div class="panel-head">
+          <h2 id="heading-faq">Methodology &amp; FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>How is break-even calculated?</h3>
+            <p>Break-even hours represent your monthly spend divided by your billable hourly rate: <code>Monthly Cost / Hourly Rate</code>. If you pay $60/mo and charge $100/hr, saving 36 minutes per month (0.6 hrs) recovers the entire financial outlay.</p>
+          </div>
+          <div class="faq-item">
+            <h3>When does having both an IDE Copilot and Claude Code make sense?</h3>
+            <p>They solve different problems. Inline copilots (like Copilot $10/mo) provide zero-latency line completion while you type. Terminal agents (like Claude Code $20/mo) perform multi-file diffs, run tests, and execute git operations. The redundancy occurs when you pay for multiple inline IDE tools simultaneously (e.g., Copilot + Windsurf Pro).</p>
+          </div>
+          <div class="faq-item">
+            <h3>Should I pay for high-tier subscriptions ($100–$200/mo) or direct API?</h3>
+            <p>If your autonomous loops consume millions of input context tokens every day, fixed subscriptions (such as Claude Max or ChatGPT Pro) eliminate billing surprises. However, if your usage is sporadic, paying via raw API keys frequently costs under $15/month for the exact same underlying models.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SIDEBAR SUMMARY COLUMN -->
+    <div class="summary-col">
+      <aside class="panel marked sticky-panel" aria-labelledby="heading-summary">
+        <span class="reg-mark tl" aria-hidden="true">+</span>
+        <span class="reg-mark tr" aria-hidden="true">+</span>
+        <span class="reg-mark bl" aria-hidden="true">+</span>
+        <span class="reg-mark br" aria-hidden="true">+</span>
+        <div class="panel-head">
+          <h2 id="heading-summary">Stack Summary</h2>
+          <span class="badge" id="active-tool-count">2 tools</span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-item">
+            <span class="stat-label">Monthly Total</span>
+            <span class="stat-value mono" id="out-monthly-total">$30.00</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Annual Run-Rate</span>
+            <span class="stat-value mono" id="out-annual-total">$360.00</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Break-Even / Month</span>
+            <span class="stat-value mono" id="out-breakeven-hours">0.3 hrs</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Break-Even / Day</span>
+            <span class="stat-value mono" id="out-breakeven-daily">0.8 mins</span>
+            <span class="fine-print">Based on 22 workdays</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Effective Cost / Saved Hr</span>
+            <span class="stat-value mono" id="out-cost-per-saved-hr">$5.00</span>
+            <span class="fine-print">At 6 hrs saved/mo</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Net Monthly Value</span>
+            <span class="stat-value mono" id="out-net-value">+$570.00</span>
+            <span class="fine-print">(Hours saved × Rate) - Cost</span>
+          </div>
+        </div>
+
+        <!-- OVERLAP CHECKER BOX -->
+        <div class="overlap-box" id="overlap-box" aria-live="polite">
+          <div class="overlap-title">Overlap Diagnostic</div>
+          <ul class="overlap-list" id="overlap-list">
+            <li class="fine-print overlap-ok">No obvious overlaps detected. Clean separation between editor completion and terminal agent.</li>
+          </ul>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="button secondary" id="btn-copy-summary">Copy stack summary</button>
+          <button type="button" class="button secondary" id="btn-reset">Reset defaults</button>
+        </div>
+        <p class="action-status fine-print" id="action-status" aria-live="polite"></p>
+
+        <!-- FUNNEL PANEL -->
+        <div class="funnel-panel">
+          <h3 class="funnel-head">Keep a running record</h3>
+          <ul class="funnel-list">
+            <li><a href="https://passbandlabs.gumroad.com/l/vnsos" target="_blank" rel="noopener">Get the Pro Bundle · $24</a></li>
+            <li><a href="https://passbandlabs.gumroad.com/l/dldrdm" target="_blank" rel="noopener">Get the Spend Tracker · $9</a></li>
+            <li><a href="https://broken-engineer-73f.notion.site/AI-Agent-Command-Center-Lite-43ddfccc8b7b80ccbaefc63c8b94440d" target="_blank" rel="noopener">Start free in Notion</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer wrap">
+  <p>Passband Labs · <a href="./index.html">Full Stack</a> · <a href="./ai-coding-stack-cost.html">Coding Stack</a> · <a href="./api-vs-subscription.html">API vs Subscription</a> · <a href="./multi-agent-stack-cost.html">Multi-Agent Stack</a></p>
+  <p>Prices checked Dec 2026 — edit any price to match your bill. Your data stays in your browser.</p>
+</footer>
+
+<script src="./data/pricing.fallback.js"></script>
+<script src="./pricing-client.js"></script>
+<script src="./analytics.js"></script>
+<script>
+(function() {
+  'use strict';
+
+  const CODING_PLANS = {
+    'claude-pro': ['anthropic', 'pro'],
+    'claude-max-5x': ['anthropic', 'max'],
+    'claude-max-20x': ['anthropic', 'ultra'],
+    'chatgpt-plus': ['openai', 'plus'],
+    'chatgpt-pro': ['openai', 'pro'],
+    'copilot-pro': ['github-copilot', 'pro'],
+    'copilot-prop': ['github-copilot', 'pro-plus'],
+    'copilot-max': ['github-copilot', 'max'],
+    'windsurf-pro': ['windsurf', 'pro'],
+    'replit-core': ['replit', 'core']
+  };
+
+  const defaults = {
+    'claude-pro': { checked: true, price: 20 },
+    'claude-max-5x': { checked: false, price: 100 },
+    'claude-max-20x': { checked: false, price: 200 },
+    'chatgpt-plus': { checked: false, price: 20 },
+    'chatgpt-pro': { checked: false, price: 100 },
+    'copilot-pro': { checked: true, price: 10 },
+    'copilot-prop': { checked: false, price: 39 },
+    'copilot-max': { checked: false, price: 100 },
+    'windsurf-pro': { checked: false, price: 20 },
+    'replit-core': { checked: false, price: 20 }
+  };
+
+  function moneyLabel(plan) {
+    const price = window.passbandPlanPrice(plan);
+    if (price == null) return '';
+    const max = Number(plan.price_monthly_max_usd);
+    if (Number.isFinite(max) && max > price) return '$' + price + '–$' + max + ' / mo';
+    return '$' + price + ' / mo';
+  }
+
+  function applyCatalog(catalog) {
+    if (!catalog) return;
+    Object.keys(CODING_PLANS).forEach((id) => {
+      const plan = window.passbandFindPlan(catalog, CODING_PLANS[id][0], CODING_PLANS[id][1]);
+      const price = window.passbandPlanPrice(plan);
+      if (price == null || !defaults[id]) return;
+      defaults[id].price = price;
+      const input = document.getElementById('price-' + id);
+      if (input && input.dataset.userEdited !== '1') input.value = String(price);
+    });
+    document.querySelectorAll('[data-price-for]').forEach((cell) => {
+      const parts = cell.getAttribute('data-price-for').split(':');
+      const plan = window.passbandFindPlan(catalog, parts[0], parts[1]);
+      const label = moneyLabel(plan);
+      if (label) cell.textContent = label;
+    });
+  }
+
+  // DOM Elements
+  const toolCards = document.querySelectorAll('.mt-tool-card');
+  const apiAnthropic = document.getElementById('api-anthropic');
+  const apiOpenAI = document.getElementById('api-openai');
+  const apiOther = document.getElementById('api-other');
+  const hourlyRateInput = document.getElementById('input-hourly-rate');
+  const hoursSavedInput = document.getElementById('input-hours-saved');
+
+  const outMonthly = document.getElementById('out-monthly-total');
+  const outAnnual = document.getElementById('out-annual-total');
+  const outBreakevenHours = document.getElementById('out-breakeven-hours');
+  const outBreakevenDaily = document.getElementById('out-breakeven-daily');
+  const outCostPerSavedHr = document.getElementById('out-cost-per-saved-hr');
+  const outNetValue = document.getElementById('out-net-value');
+  const activeToolCount = document.getElementById('active-tool-count');
+  const overlapList = document.getElementById('overlap-list');
+  const actionStatus = document.getElementById('action-status');
+
+  const btnCopy = document.getElementById('btn-copy-summary');
+  const btnReset = document.getElementById('btn-reset');
+
+  // Formatters
+  const fmtCurrency = (num) => {
+    return '$' + Number(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  };
+
+  const fmtSignCurrency = (num) => {
+    const abs = Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (num >= 0 ? '+$' : '-$') + abs;
+  };
+
+  function runCalculation() {
+    let subMonthlyTotal = 0;
+    let selectedToolsCount = 0;
+    const selectedTools = [];
+
+    toolCards.forEach(card => {
+      const checkbox = card.querySelector('.mt-tool-check');
+      const priceInput = card.querySelector('.mt-price-input');
+      const name = card.querySelector('.mt-tool-name').textContent.trim();
+      const provider = card.getAttribute('data-provider');
+      const category = card.getAttribute('data-category');
+      const toolId = card.getAttribute('data-tool-id');
+
+      if (checkbox && checkbox.checked) {
+        const price = Math.max(0, parseFloat(priceInput.value) || 0);
+        subMonthlyTotal += price;
+        selectedToolsCount++;
+        selectedTools.push({
+          id: toolId,
+          name: name,
+          provider: provider,
+          category: category,
+          price: price
+        });
+      }
+    });
+
+    const anthropicApi = Math.max(0, parseFloat(apiAnthropic.value) || 0);
+    const openaiApi = Math.max(0, parseFloat(apiOpenAI.value) || 0);
+    const otherApi = Math.max(0, parseFloat(apiOther.value) || 0);
+    const totalApiSpend = anthropicApi + openaiApi + otherApi;
+
+    const totalMonthly = subMonthlyTotal + totalApiSpend;
+    const totalAnnual = totalMonthly * 12;
+
+    const hourlyRate = Math.max(1, parseFloat(hourlyRateInput.value) || 1);
+    const hoursSaved = Math.max(0, parseFloat(hoursSavedInput.value) || 0);
+
+    // Break-even
+    const breakevenHours = totalMonthly / hourlyRate;
+    const breakevenDailyMinutes = (breakevenHours * 60) / 22; // 22 work days/mo
+    const costPerSavedHr = hoursSaved > 0 ? (totalMonthly / hoursSaved) : 0;
+    const grossValue = hoursSaved * hourlyRate;
+    const netValue = grossValue - totalMonthly;
+
+    // Render Stats
+    outMonthly.textContent = fmtCurrency(totalMonthly);
+    outAnnual.textContent = fmtCurrency(totalAnnual);
+    outBreakevenHours.textContent = breakevenHours.toFixed(1) + ' hrs';
+    outBreakevenDaily.textContent = breakevenDailyMinutes.toFixed(1) + ' mins';
+    outCostPerSavedHr.textContent = hoursSaved > 0 ? fmtCurrency(costPerSavedHr) : 'N/A';
+    outNetValue.textContent = fmtSignCurrency(netValue);
+    outNetValue.style.color = netValue >= 0 ? 'var(--c-accent-dark, #2b6c38)' : 'var(--c-review, #b35900)';
+    activeToolCount.textContent = selectedToolsCount === 1 ? '1 tool' : selectedToolsCount + ' tools';
+
+    // Overlap diagnostics
+    renderOverlaps(selectedTools, anthropicApi, openaiApi);
+    return { monthly: totalMonthly.toFixed(2), tools: String(selectedToolsCount) };
+  }
+
+  function renderOverlaps(selected, anthropicApi, openaiApi) {
+    const warnings = [];
+
+    // 1. Multiple tiers from same provider (e.g., Claude Pro + Claude Max)
+    const anthropicSubs = selected.filter(t => t.provider === 'anthropic');
+    if (anthropicSubs.length > 1) {
+      warnings.push('Multiple Claude plans selected: ' + anthropicSubs.map(t => t.name.replace('Claude Code via ', '')).join(' + ') + '. Usually only one tier is required.');
+    }
+
+    const openaiSubs = selected.filter(t => t.provider === 'openai');
+    if (openaiSubs.length > 1) {
+      warnings.push('Multiple OpenAI tiers selected: ChatGPT Plus & Pro. ChatGPT Pro includes all Plus capabilities.');
+    }
+
+    const githubSubs = selected.filter(t => t.provider === 'github');
+    if (githubSubs.length > 1) {
+      warnings.push('Multiple GitHub Copilot tiers selected (' + githubSubs.map(t => t.name.replace('GitHub ', '')).join(', ') + '). A higher tier replaces the lower one.');
+    }
+
+    // 2. Multiple IDE copilots / AI IDEs (Copilot + Windsurf)
+    const ideTools = selected.filter(t => t.category === 'ide-copilot' || t.category === 'ai-ide');
+    if (ideTools.length > 1) {
+      warnings.push('Multiple inline editor assistants: ' + ideTools.map(t => t.name).join(' & ') + '. Potential workflow redundancy.');
+    }
+
+    // 3. High-tier sub ($100+) plus active API spend on same provider
+    const hasHighClaude = selected.some(t => (t.id === 'claude-max-5x' || t.id === 'claude-max-20x'));
+    if (hasHighClaude && anthropicApi > 25) {
+      warnings.push('High Claude Max subscription ($100+) alongside $' + anthropicApi.toFixed(0) + '/mo Anthropic API. Ensure you are not paying twice for the same token quota.');
+    }
+
+    const hasHighOpenAI = selected.some(t => t.id === 'chatgpt-pro');
+    if (hasHighOpenAI && openaiApi > 25) {
+      warnings.push('ChatGPT Pro ($100–$500/mo) active with $' + openaiApi.toFixed(0) + '/mo OpenAI API spend. Verify if direct API scripts can be migrated to Pro limits.');
+    }
+
+    // 4. Two or more $200/mo subscriptions active
+    const topTierSubs = selected.filter(t => t.price >= 200);
+    if (topTierSubs.length >= 2) {
+      warnings.push('Stack includes multiple top-tier $200/mo plans (' + topTierSubs.map(t => t.name).join(', ') + '). Review if utilization warrants $400+/mo in fixed overhead.');
+    }
+
+    // Render list
+    overlapList.innerHTML = '';
+    if (warnings.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'fine-print overlap-ok';
+      li.textContent = 'No obvious overlaps detected. Tool stack shows clean operational boundaries.';
+      overlapList.appendChild(li);
+    } else {
+      warnings.forEach(msg => {
+        const li = document.createElement('li');
+        li.className = 'fine-print overlap-warn';
+        li.textContent = msg;
+        overlapList.appendChild(li);
+      });
+    }
+  }
+
+  // Event Listeners
+  toolCards.forEach(card => {
+    const chk = card.querySelector('.mt-tool-check');
+    const price = card.querySelector('.mt-price-input');
+    if (chk) chk.addEventListener('change', () => calculate(true));
+    if (price) price.addEventListener('input', () => {
+      price.dataset.userEdited = '1';
+      calculate(true);
+    });
+  });
+
+  [apiAnthropic, apiOpenAI, apiOther, hourlyRateInput, hoursSavedInput].forEach(inp => {
+    if (inp) inp.addEventListener('input', () => calculate(true));
+  });
+
+  // Reset Button
+  btnReset.addEventListener('click', () => {
+    toolCards.forEach(card => {
+      const id = card.getAttribute('data-tool-id');
+      const chk = card.querySelector('.mt-tool-check');
+      const price = card.querySelector('.mt-price-input');
+      if (defaults[id]) {
+        chk.checked = defaults[id].checked;
+        price.value = defaults[id].price;
+        delete price.dataset.userEdited;
+      }
+    });
+
+    apiAnthropic.value = '0';
+    apiOpenAI.value = '0';
+    apiOther.value = '0';
+    hourlyRateInput.value = '100';
+    hoursSavedInput.value = '6';
+
+    actionStatus.textContent = 'Reset to default stack.';
+    setTimeout(() => { actionStatus.textContent = ''; }, 3000);
+    calculate(true);
+  });
+
+  // Copy Summary Button
+  btnCopy.addEventListener('click', () => {
+    const monthly = outMonthly.textContent;
+    const annual = outAnnual.textContent;
+    const breakeven = outBreakevenHours.textContent;
+    const net = outNetValue.textContent;
+    const activeNames = [];
+
+    toolCards.forEach(card => {
+      const chk = card.querySelector('.mt-tool-check');
+      const name = card.querySelector('.mt-tool-name').textContent.trim();
+      const price = card.querySelector('.mt-price-input').value;
+      if (chk && chk.checked) {
+        activeNames.push(`- ${name} ($${price}/mo)`);
+      }
+    });
+
+    const anthropicApiVal = parseFloat(apiAnthropic.value) || 0;
+    const openaiApiVal = parseFloat(apiOpenAI.value) || 0;
+    const otherApiVal = parseFloat(apiOther.value) || 0;
+
+    if (anthropicApiVal > 0) activeNames.push(`- Anthropic API ($${anthropicApiVal}/mo)`);
+    if (openaiApiVal > 0) activeNames.push(`- OpenAI API ($${openaiApiVal}/mo)`);
+    if (otherApiVal > 0) activeNames.push(`- Other API ($${otherApiVal}/mo)`);
+
+    const summaryText = [
+      'Passband Labs — AI Coding Stack Summary',
+      '---------------------------------------',
+      'Active Tools & API:',
+      activeNames.length ? activeNames.join('\n') : '- No tools selected',
+      '',
+      `Monthly Total: ${monthly}`,
+      `Annual Run-Rate: ${annual}`,
+      `Break-Even: ${breakeven} billable hours/mo (@ $${hourlyRateInput.value}/hr)`,
+      `Net Monthly Value: ${net} (assuming ${hoursSavedInput.value} hrs saved/mo)`,
+      '---------------------------------------',
+      'https://ai-cost-calculator.vercel.app/ai-coding-stack-cost.html'
+    ].join('\n');
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summaryText).then(() => {
+        actionStatus.textContent = 'Summary copied to clipboard.';
+        setTimeout(() => { actionStatus.textContent = ''; }, 3000);
+      }).catch(() => {
+        actionStatus.textContent = 'Copy failed. Please copy manually.';
+      });
+    } else {
+      actionStatus.textContent = 'Clipboard access unsupported.';
+    }
+  });
+
+  function calculate(fromUser) {
+    const result = runCalculation();
+    if (fromUser && result && window.passbandScheduleToolCompleted) {
+      window.passbandScheduleToolCompleted('coding-stack', result);
+    }
+  }
+
+  window.passbandLoadPricing().then((result) => {
+    applyCatalog(result && result.data);
+    runCalculation();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solo Operator Multi-Agent Stack Estimator · Passband Labs</title>
+  <meta name="description" content="Estimate monthly cost across subscriptions, APIs, and local models. Compare layers, audit redundancy, and run a practical cost-control checklist.">
+  <link rel="canonical" href="https://ai-cost-calculator.vercel.app/multi-agent-stack-cost.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Solo Operator Multi-Agent Stack Estimator · Passband Labs">
+  <meta property="og:description" content="Estimate monthly cost across subscriptions, APIs, and local models. Compare layers, audit redundancy, and run a practical cost-control checklist.">
+  <meta property="og:url" content="https://ai-cost-calculator.vercel.app/multi-agent-stack-cost.html">
+  <meta property="og:site_name" content="Passband Labs">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./microtools.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Solo Operator Multi-Agent Stack Estimator",
+    "url": "https://ai-cost-calculator.vercel.app/multi-agent-stack-cost.html",
+    "description": "Estimate monthly cost across subscriptions, APIs, and local models for solo AI operators.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Passband Labs"
+    }
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#tool-main">Skip to calculator</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="kicker">
+        <span class="kicker-tick" aria-hidden="true"></span>
+        <a href="./index.html" class="brand-link">Passband Labs</a>
+      </p>
+      <p class="header-meta">Runs in your browser. No account.</p>
+    </div>
+    <nav class="site-nav" aria-label="Calculators">
+      <div class="wrap nav-row">
+        <a href="./index.html">Full Stack</a>
+        <a href="./ai-coding-stack-cost.html">Coding Stack</a>
+        <a href="./api-vs-subscription.html">API vs Subscription</a>
+        <a href="./multi-agent-stack-cost.html" aria-current="page">Multi-Agent Stack</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="tool-main">
+    <section class="hero wrap">
+      <div class="hero-head">
+        <p class="hero-badge">OPERATOR WORKBENCH</p>
+        <span class="mono fine-print">CALC // 004</span>
+      </div>
+      <h1 class="hero-title">Solo operator multi-agent stack estimator</h1>
+      <p class="lede">Estimate the monthly cost of running a multi-model AI stack across subscriptions, APIs, and local models. Compare layers and run a plain cost-control checklist.</p>
+    </section>
+
+    <div class="wrap layout">
+      <!-- MAIN INPUTS COLUMN -->
+      <div class="stack-col">
+        <!-- PRESETS PANEL -->
+        <section class="panel marked" aria-labelledby="presets-title">
+          <span class="reg-mark tl" aria-hidden="true">+</span>
+          <span class="reg-mark tr" aria-hidden="true">+</span>
+          <span class="reg-mark bl" aria-hidden="true">+</span>
+          <span class="reg-mark br" aria-hidden="true">+</span>
+          <div class="panel-head">
+            <h2 id="presets-title">Stack Presets</h2>
+            <span class="mono fine-print">LOAD REFERENCE PROFILE</span>
+          </div>
+          <p class="note">Pick a baseline to populate tiers and API estimates, then tune each line to your actual usage.</p>
+          <div class="mt-pill-group" role="group" aria-label="Stack Presets">
+            <button type="button" class="mt-pill" data-preset="lean">Lean Solo (~$60/mo)</button>
+            <button type="button" class="mt-pill active" data-preset="balanced">Balanced Multi-Agent (~$165/mo)</button>
+            <button type="button" class="mt-pill" data-preset="heavy">Heavy Operator (~$455/mo)</button>
+          </div>
+        </section>
+
+        <!-- SUBSCRIPTIONS LAYER -->
+        <section class="panel marked" aria-labelledby="sub-title">
+          <span class="reg-mark tl" aria-hidden="true">+</span>
+          <span class="reg-mark tr" aria-hidden="true">+</span>
+          <span class="reg-mark bl" aria-hidden="true">+</span>
+          <span class="reg-mark br" aria-hidden="true">+</span>
+          <div class="panel-head">
+            <h2 id="sub-title">Layer 1: Subscriptions</h2>
+            <span class="mono fine-print">WEB APPS &amp; SEATS</span>
+          </div>
+          <p class="note">Fixed monthly seats. Switch tiers or overwrite the dollar value if you run yearly or grandfathered pricing.</p>
+
+          <div class="mt-grid-2">
+            <!-- ChatGPT -->
+            <div class="mt-field">
+              <label for="sub-chatgpt-tier">OpenAI / ChatGPT</label>
+              <select id="sub-chatgpt-tier" class="mt-select">
+                <option value="0">None ($0)</option>
+                <option value="8">Go ($8)</option>
+                <option value="20">Plus ($20)</option>
+                <option value="100">Pro ($100–$500)</option>
+                <option value="200">Pro ($200)</option>
+              </select>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="sub-chatgpt-cost" class="mono num" min="0" step="1" value="0" aria-label="ChatGPT cost in dollars per month">
+                <span class="suffix">/mo</span>
+              </div>
+            </div>
+
+            <!-- Claude -->
+            <div class="mt-field">
+              <label for="sub-claude-tier">Anthropic / Claude</label>
+              <select id="sub-claude-tier" class="mt-select">
+                <option value="0">None ($0)</option>
+                <option value="20">Pro ($20)</option>
+                <option value="100" selected>Max ($100)</option>
+                <option value="200">Ultra ($200)</option>
+              </select>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="sub-claude-cost" class="mono num" min="0" step="1" value="100" aria-label="Claude cost in dollars per month">
+                <span class="suffix">/mo</span>
+              </div>
+            </div>
+
+            <!-- Gemini -->
+            <div class="mt-field">
+              <label for="sub-gemini-tier">Google / Gemini</label>
+              <select id="sub-gemini-tier" class="mt-select">
+                <option value="0">None ($0)</option>
+                <option value="4.99">Plus ($4.99)</option>
+                <option value="19.99" selected>Pro ($19.99)</option>
+                <option value="99.99">Ultra ($99.99)</option>
+              </select>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="sub-gemini-cost" class="mono num" min="0" step="0.01" value="19.99" aria-label="Gemini cost in dollars per month">
+                <span class="suffix">/mo</span>
+              </div>
+            </div>
+
+            <!-- Grok / X -->
+            <div class="mt-field">
+              <label for="sub-grok-tier">xAI / Grok</label>
+              <select id="sub-grok-tier" class="mt-select">
+                <option value="0">None ($0)</option>
+                <option value="8" selected>Plus ($8)</option>
+                <option value="30">Premium ($30)</option>
+                <option value="100">Super ($100)</option>
+                <option value="200">Ultra ($200)</option>
+              </select>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="sub-grok-cost" class="mono num" min="0" step="1" value="8" aria-label="xAI Grok cost in dollars per month">
+                <span class="suffix">/mo</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- API SPEND LAYER -->
+        <section class="panel marked" aria-labelledby="api-title">
+          <span class="reg-mark tl" aria-hidden="true">+</span>
+          <span class="reg-mark tr" aria-hidden="true">+</span>
+          <span class="reg-mark bl" aria-hidden="true">+</span>
+          <span class="reg-mark br" aria-hidden="true">+</span>
+          <div class="panel-head">
+            <h2 id="api-title">Layer 2: API Spend</h2>
+            <span class="mono fine-print">TOKEN CONSUMPTION</span>
+          </div>
+          <p class="note">Estimated monthly invoice across developer consoles, CLI harnesses, and autonomous loops.</p>
+
+          <div class="mt-grid-3">
+            <div class="mt-field">
+              <label for="api-openai">OpenAI API</label>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="api-openai" class="mono num" min="0" step="1" value="10" aria-label="OpenAI API monthly spend">
+                <span class="suffix">/mo</span>
+              </div>
+              <span class="fine-print">Codegen / embeddings</span>
+            </div>
+
+            <div class="mt-field">
+              <label for="api-anthropic">Anthropic API</label>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="api-anthropic" class="mono num" min="0" step="1" value="15" aria-label="Anthropic API monthly spend">
+                <span class="suffix">/mo</span>
+              </div>
+              <span class="fine-print">Claude Sonnet loops</span>
+            </div>
+
+            <div class="mt-field">
+              <label for="api-gemini">Gemini API</label>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="api-gemini" class="mono num" min="0" step="1" value="5" aria-label="Gemini API monthly spend">
+                <span class="suffix">/mo</span>
+              </div>
+              <span class="fine-print">Long context / docs</span>
+            </div>
+
+            <div class="mt-field">
+              <label for="api-xai">xAI API</label>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="api-xai" class="mono num" min="0" step="1" value="0" aria-label="xAI API monthly spend">
+                <span class="suffix">/mo</span>
+              </div>
+              <span class="fine-print">Live news / grok</span>
+            </div>
+
+            <div class="mt-field">
+              <label for="api-routing">Router / OpenRouter</label>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="api-routing" class="mono num" min="0" step="1" value="0" aria-label="Routing and OpenRouter spend">
+                <span class="suffix">/mo</span>
+              </div>
+              <span class="fine-print">Fallback / DeepSeek</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- LOCAL LLM LAYER -->
+        <section class="panel marked" aria-labelledby="local-title">
+          <span class="reg-mark tl" aria-hidden="true">+</span>
+          <span class="reg-mark tr" aria-hidden="true">+</span>
+          <span class="reg-mark bl" aria-hidden="true">+</span>
+          <span class="reg-mark br" aria-hidden="true">+</span>
+          <div class="panel-head">
+            <h2 id="local-title">Layer 3: Local LLM Running Cost</h2>
+            <span class="mono fine-print">ON-PREM INFERENCE</span>
+          </div>
+          <p class="note">Costs to run local models (Ollama, llama.cpp, vLLM) on a workstation or homelab.</p>
+
+          <div class="mt-grid-2">
+            <div class="mt-field">
+              <label for="local-power">Electricity estimate</label>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="local-power" class="mono num" min="0" step="1" value="7" aria-label="Monthly electricity estimate">
+                <span class="suffix">/mo</span>
+              </div>
+              <span class="fine-print">~300W load at 3-4 hrs/day</span>
+            </div>
+
+            <div class="mt-field">
+              <label for="local-amort">Hardware amortization</label>
+              <div class="mt-input-prefix">
+                <span class="prefix">$</span>
+                <input type="number" id="local-amort" class="mono num" min="0" step="1" value="0" aria-label="Monthly hardware amortization">
+                <span class="suffix">/mo</span>
+              </div>
+              <span class="fine-print">e.g. $1,200 GPU / 24 mo = $50</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- BREAKDOWN TABLE -->
+        <section class="panel marked" aria-labelledby="table-title">
+          <span class="reg-mark tl" aria-hidden="true">+</span>
+          <span class="reg-mark tr" aria-hidden="true">+</span>
+          <span class="reg-mark bl" aria-hidden="true">+</span>
+          <span class="reg-mark br" aria-hidden="true">+</span>
+          <div class="panel-head">
+            <h2 id="table-title">Live Stack Breakdown</h2>
+            <span class="mono fine-print">AUDIT VIEW</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Layer</th>
+                  <th scope="col">Provider / Item</th>
+                  <th scope="col">Role</th>
+                  <th scope="col" class="num">Monthly</th>
+                  <th scope="col" class="num">Annual</th>
+                  <th scope="col" class="num">% Total</th>
+                </tr>
+              </thead>
+              <tbody id="breakdown-tbody">
+                <!-- Injected via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PRACTICAL COST-CONTROL CHECKLIST -->
+        <section class="panel marked" aria-labelledby="checklist-title">
+          <span class="reg-mark tl" aria-hidden="true">+</span>
+          <span class="reg-mark tr" aria-hidden="true">+</span>
+          <span class="reg-mark bl" aria-hidden="true">+</span>
+          <span class="reg-mark br" aria-hidden="true">+</span>
+          <div class="panel-head">
+            <h2 id="checklist-title">Cost-Control Checklist</h2>
+            <span class="mono fine-print" id="checklist-counter">0 of 8 complete</span>
+          </div>
+          <p class="note">Practical hygiene for operators running multi-model workflows. Stored locally in your browser.</p>
+
+          <ul class="mt-checklist" id="checklist-items">
+            <li>
+              <label class="mt-check-row">
+                <input type="checkbox" data-idx="0">
+                <span class="mt-check-content">
+                  <strong>Strict monthly API hard limits configured</strong>
+                  <span class="fine-print">Hard spend ceilings set in OpenAI, Anthropic, and Google consoles to block rogue while-loops.</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="mt-check-row">
+                <input type="checkbox" data-idx="1">
+                <span class="mt-check-content">
+                  <strong>Zero-retention / opt-out data toggled</strong>
+                  <span class="fine-print">Model training opt-outs verified on subscriptions carrying customer or proprietary code.</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="mt-check-row">
+                <input type="checkbox" data-idx="2">
+                <span class="mt-check-content">
+                  <strong>Tier-1 models restricted to synthesis &amp; architecture</strong>
+                  <span class="fine-print">Opus / o3 reserved for high-stakes tasks; batch tests routed to Sonnet, 4o-mini, or Flash.</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="mt-check-row">
+                <input type="checkbox" data-idx="3">
+                <span class="mt-check-content">
+                  <strong>Prompt caching enabled where supported</strong>
+                  <span class="fine-print">Anthropic and Gemini prompt caching configured to save up to 90% on repeated system prompts.</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="mt-check-row">
+                <input type="checkbox" data-idx="4">
+                <span class="mt-check-content">
+                  <strong>Local fallback for low-entropy tasks</strong>
+                  <span class="fine-print">Summaries, text linting, and local git commit drafting directed to local Ollama / small models.</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="mt-check-row">
+                <input type="checkbox" data-idx="5">
+                <span class="mt-check-content">
+                  <strong>Quarterly subscription overlap audit</strong>
+                  <span class="fine-print">Review whether both ChatGPT Plus and Claude Pro are strictly required simultaneously this quarter.</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="mt-check-row">
+                <input type="checkbox" data-idx="6">
+                <span class="mt-check-content">
+                  <strong>Dead-loop token timeouts implemented</strong>
+                  <span class="fine-print">Max iterations (e.g. 10 turns max) hardcoded into autonomous script loops to stop infinite tool calls.</span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="mt-check-row">
+                <input type="checkbox" data-idx="7">
+                <span class="mt-check-content">
+                  <strong>Spend alert email triggers verified</strong>
+                  <span class="fine-print">Notifications armed at 50%, 75%, and 90% of your total target monthly allocation.</span>
+                </span>
+              </label>
+            </li>
+          </ul>
+
+          <div class="action-row" style="margin-top: 1rem;">
+            <button type="button" class="button secondary" id="reset-checklist-btn">Reset checklist</button>
+            <span class="fine-print mono" id="checklist-status">State auto-saved</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- SIDEBAR SUMMARY -->
+      <aside class="summary-col">
+        <section class="panel marked" aria-labelledby="summary-title">
+          <span class="reg-mark tl" aria-hidden="true">+</span>
+          <span class="reg-mark tr" aria-hidden="true">+</span>
+          <span class="reg-mark bl" aria-hidden="true">+</span>
+          <span class="reg-mark br" aria-hidden="true">+</span>
+          <div class="panel-head">
+            <h2 id="summary-title">Stack Summary</h2>
+            <span class="mono fine-print">REAL-TIME TOTALS</span>
+          </div>
+
+          <div class="stat-grid" style="grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div>
+              <span class="stat-label">TOTAL MONTHLY SPEND</span>
+              <p class="stat-value mono" id="stat-monthly">$165</p>
+            </div>
+            <div>
+              <span class="stat-label">TOTAL ANNUAL RUN RATE</span>
+              <p class="stat-value mono" id="stat-annual" style="font-size: 1.5rem;">$1,980</p>
+            </div>
+          </div>
+
+          <!-- LAYER SPLIT BAR -->
+          <div style="margin-bottom: 1.25rem;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+              <span class="stat-label">LAYER ALLOCATION</span>
+              <span class="fine-print mono" id="stat-proportions">Sub / API / Local</span>
+            </div>
+            <div class="mt-split-bar" aria-label="Spend proportion split bar">
+              <span class="segment sub" id="bar-sub" style="width: 77.5%;" title="Subscriptions"></span>
+              <span class="segment api" id="bar-api" style="width: 18.2%;" title="APIs"></span>
+              <span class="segment local" id="bar-local" style="width: 4.3%;" title="Local"></span>
+            </div>
+            <div class="mt-bar-legend">
+              <span><span class="legend-dot sub"></span> Subs: <strong id="pct-sub" class="mono">78%</strong></span>
+              <span><span class="legend-dot api"></span> API: <strong id="pct-api" class="mono">18%</strong></span>
+              <span><span class="legend-dot local"></span> Local: <strong id="pct-local" class="mono">4%</strong></span>
+            </div>
+          </div>
+
+          <!-- MODEL FAMILIES & EFFICIENCY -->
+          <div class="overlap-box" style="margin-bottom: 1.25rem;">
+            <p class="mono fine-print" style="margin-bottom: 0.25rem;">ACTIVE PROVIDERS</p>
+            <p id="active-providers-count" style="font-weight: 600; font-size: 1.1rem; margin-bottom: 0.35rem;">3 active providers</p>
+            <p class="fine-print" id="redundancy-note">Stack balance is focused. Ensure Anthropic API tokens aren't duplicating Claude Max seat usage.</p>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="button" id="copy-summary-btn" style="width: 100%;">Copy stack breakdown</button>
+          </div>
+          <p class="action-status fine-print mono" id="copy-status" aria-live="polite" style="text-align:center; min-height: 1.2em;"></p>
+        </section>
+
+        <!-- CTA PANEL -->
+        <section class="panel marked funnel-panel" aria-labelledby="funnel-title">
+          <span class="reg-mark tl" aria-hidden="true">+</span>
+          <span class="reg-mark tr" aria-hidden="true">+</span>
+          <span class="reg-mark bl" aria-hidden="true">+</span>
+          <span class="reg-mark br" aria-hidden="true">+</span>
+          <div class="panel-head">
+            <h2 id="funnel-title">Keep a running record</h2>
+            <span class="mono fine-print">SYSTEMS &amp; AUDITS</span>
+          </div>
+          <p class="note">Log actual invoices, run subscription audits, and enforce hard limits with ready-to-use operator templates.</p>
+          <div class="funnel-list">
+            <a href="https://passbandlabs.gumroad.com/l/vnsos" class="button" target="_blank" rel="noopener">Get the Pro Bundle · $24</a>
+            <a href="https://passbandlabs.gumroad.com/l/dldrdm" class="button secondary" target="_blank" rel="noopener">Get the Spend Tracker · $9</a>
+            <a href="https://broken-engineer-73f.notion.site/AI-Agent-Command-Center-Lite-43ddfccc8b7b80ccbaefc63c8b94440d" class="button secondary" target="_blank" rel="noopener">Start free in Notion</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>Passband Labs · <a href="./index.html">Full Stack</a> · <a href="./ai-coding-stack-cost.html">Coding Stack</a> · <a href="./api-vs-subscription.html">API vs Subscription</a> · <a href="./multi-agent-stack-cost.html">Multi-Agent Stack</a></p>
+    <p>Prices checked Dec 2026 — edit any price to match your bill. Your data stays in your browser.</p>
+  </footer>
+
+  <script src="./data/pricing.fallback.js"></script>
+  <script src="./pricing-client.js"></script>
+  <script src="./analytics.js"></script>
+  <script>
+    (function() {
+      'use strict';
+
+      // DOM Elements - Subscriptions
+      const subChatgptTier = document.getElementById('sub-chatgpt-tier');
+      const subChatgptCost = document.getElementById('sub-chatgpt-cost');
+      const subClaudeTier = document.getElementById('sub-claude-tier');
+      const subClaudeCost = document.getElementById('sub-claude-cost');
+      const subGeminiTier = document.getElementById('sub-gemini-tier');
+      const subGeminiCost = document.getElementById('sub-gemini-cost');
+      const subGrokTier = document.getElementById('sub-grok-tier');
+      const subGrokCost = document.getElementById('sub-grok-cost');
+
+      // DOM Elements - APIs
+      const apiOpenai = document.getElementById('api-openai');
+      const apiAnthropic = document.getElementById('api-anthropic');
+      const apiGemini = document.getElementById('api-gemini');
+      const apiXai = document.getElementById('api-xai');
+      const apiRouting = document.getElementById('api-routing');
+
+      // DOM Elements - Local
+      const localPower = document.getElementById('local-power');
+      const localAmort = document.getElementById('local-amort');
+
+      // Summary Elements
+      const statMonthly = document.getElementById('stat-monthly');
+      const statAnnual = document.getElementById('stat-annual');
+      const statProportions = document.getElementById('stat-proportions');
+      const barSub = document.getElementById('bar-sub');
+      const barApi = document.getElementById('bar-api');
+      const barLocal = document.getElementById('bar-local');
+      const pctSub = document.getElementById('pct-sub');
+      const pctApi = document.getElementById('pct-api');
+      const pctLocal = document.getElementById('pct-local');
+      const activeProvidersCount = document.getElementById('active-providers-count');
+      const redundancyNote = document.getElementById('redundancy-note');
+      const breakdownTbody = document.getElementById('breakdown-tbody');
+      const copyBtn = document.getElementById('copy-summary-btn');
+      const copyStatus = document.getElementById('copy-status');
+
+      // Checklist Elements
+      const checklistCounter = document.getElementById('checklist-counter');
+      const resetChecklistBtn = document.getElementById('reset-checklist-btn');
+      const checklistCheckboxes = document.querySelectorAll('#checklist-items input[type="checkbox"]');
+      const CHECKLIST_STORAGE_KEY = 'passband-labs-multi-agent-checklist-v1';
+      const LEGACY_CHECKLIST_KEY = 'qs_multi_agent_checklist_v1';
+
+      // Preset configurations
+      const PRESETS = {
+        lean: {
+          sub: { chatgpt: 20, claude: 20, gemini: 19.99, grok: 0 },
+          subTiers: { chatgpt: '20', claude: '20', gemini: '19.99', grok: '0' },
+          api: { openai: 0, anthropic: 0, gemini: 0, xai: 0, routing: 0 },
+          local: { power: 0, amort: 0 }
+        },
+        balanced: {
+          sub: { chatgpt: 0, claude: 100, gemini: 19.99, grok: 8 },
+          subTiers: { chatgpt: '0', claude: '100', gemini: '19.99', grok: '8' },
+          api: { openai: 10, anthropic: 15, gemini: 5, xai: 0, routing: 0 },
+          local: { power: 7, amort: 0 }
+        },
+        heavy: {
+          sub: { chatgpt: 200, claude: 200, gemini: 19.99, grok: 30 },
+          subTiers: { chatgpt: '200', claude: '200', gemini: '19.99', grok: '30' },
+          api: { openai: 0, anthropic: 0, gemini: 0, xai: 0, routing: 0 },
+          local: { power: 5, amort: 0 }
+        }
+      };
+
+      // Tier Select Sync
+      function bindSelectToInput(selectEl, inputEl) {
+        selectEl.addEventListener('change', () => {
+          inputEl.value = selectEl.value;
+          calculate(true);
+        });
+        inputEl.addEventListener('input', () => {
+          // If value doesn't match selected tier, leave select as is or match if available
+          let matched = false;
+          for (let opt of selectEl.options) {
+            if (opt.value === inputEl.value) {
+              selectEl.value = opt.value;
+              matched = true;
+              break;
+            }
+          }
+          if (!matched) {
+            // custom override
+          }
+          calculate(true);
+        });
+      }
+
+      bindSelectToInput(subChatgptTier, subChatgptCost);
+      bindSelectToInput(subClaudeTier, subClaudeCost);
+      bindSelectToInput(subGeminiTier, subGeminiCost);
+      bindSelectToInput(subGrokTier, subGrokCost);
+
+      // Other Inputs trigger recalculation
+      const numericInputs = [
+        apiOpenai, apiAnthropic, apiGemini, apiXai, apiRouting,
+        localPower, localAmort
+      ];
+      numericInputs.forEach(input => {
+        input.addEventListener('input', () => calculate(true));
+      });
+
+      // Preset buttons
+      const presetBtns = document.querySelectorAll('.mt-pill');
+      presetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+
+          subChatgptTier.value = p.subTiers.chatgpt;
+          subChatgptCost.value = p.sub.chatgpt;
+          subClaudeTier.value = p.subTiers.claude;
+          subClaudeCost.value = p.sub.claude;
+          subGeminiTier.value = p.subTiers.gemini;
+          subGeminiCost.value = p.sub.gemini;
+          subGrokTier.value = p.subTiers.grok;
+          subGrokCost.value = p.sub.grok;
+
+          apiOpenai.value = p.api.openai;
+          apiAnthropic.value = p.api.anthropic;
+          apiGemini.value = p.api.gemini;
+          apiXai.value = p.api.xai;
+          apiRouting.value = p.api.routing;
+
+          localPower.value = p.local.power;
+          localAmort.value = p.local.amort;
+
+          calculate(true);
+        });
+      });
+
+      function num(val) {
+        const parsed = parseFloat(val);
+        return isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      }
+
+      function fmt(val) {
+        return '$' + Math.round(val).toLocaleString();
+      }
+
+      function calculate(fromUser) {
+        // Collect Subscriptions
+        const subItems = [
+          { name: 'ChatGPT', tierName: subChatgptTier.options[subChatgptTier.selectedIndex].text.split(' (')[0], role: 'Interactive synthesis & coding', cost: num(subChatgptCost.value), family: 'OpenAI' },
+          { name: 'Claude', tierName: subClaudeTier.options[subClaudeTier.selectedIndex].text.split(' (')[0], role: 'Long-form reasoning & refactoring', cost: num(subClaudeCost.value), family: 'Anthropic' },
+          { name: 'Gemini', tierName: subGeminiTier.options[subGeminiTier.selectedIndex].text.split(' (')[0], role: 'Multimodal & large context', cost: num(subGeminiCost.value), family: 'Google' },
+          { name: 'Grok / X', tierName: subGrokTier.options[subGrokTier.selectedIndex].text.split(' (')[0], role: 'Real-time search & news query', cost: num(subGrokCost.value), family: 'xAI' }
+        ];
+
+        // Collect APIs
+        const apiItems = [
+          { name: 'OpenAI API', role: 'Embeddings / fast completions', cost: num(apiOpenai.value), family: 'OpenAI' },
+          { name: 'Anthropic API', role: 'Autonomous tool loops', cost: num(apiAnthropic.value), family: 'Anthropic' },
+          { name: 'Gemini API', role: 'Document grounding / large tokens', cost: num(apiGemini.value), family: 'Google' },
+          { name: 'xAI API', role: 'Real-time social feeds', cost: num(apiXai.value), family: 'xAI' },
+          { name: 'Router API', role: 'OpenRouter fallback & routing', cost: num(apiRouting.value), family: 'Routing' }
+        ];
+
+        // Collect Local
+        const localItems = [
+          { name: 'Local Electricity', role: 'Homelab/GPU power draw', cost: num(localPower.value), family: 'Local' },
+          { name: 'Hardware Amortization', role: 'Rig depreciation / GPU reserve', cost: num(localAmort.value), family: 'Local' }
+        ];
+
+        const totalSub = subItems.reduce((acc, cur) => acc + cur.cost, 0);
+        const totalApi = apiItems.reduce((acc, cur) => acc + cur.cost, 0);
+        const totalLocal = localItems.reduce((acc, cur) => acc + cur.cost, 0);
+        const totalMonthly = totalSub + totalApi + totalLocal;
+        const totalAnnual = totalMonthly * 12;
+
+        // Render main stats
+        statMonthly.textContent = fmt(totalMonthly);
+        statAnnual.textContent = fmt(totalAnnual);
+
+        // Proportions
+        const pctSubVal = totalMonthly > 0 ? (totalSub / totalMonthly) * 100 : 0;
+        const pctApiVal = totalMonthly > 0 ? (totalApi / totalMonthly) * 100 : 0;
+        const pctLocalVal = totalMonthly > 0 ? (totalLocal / totalMonthly) * 100 : 0;
+
+        barSub.style.width = pctSubVal.toFixed(1) + '%';
+        barApi.style.width = pctApiVal.toFixed(1) + '%';
+        barLocal.style.width = pctLocalVal.toFixed(1) + '%';
+
+        pctSub.textContent = Math.round(pctSubVal) + '%';
+        pctApi.textContent = Math.round(pctApiVal) + '%';
+        pctLocal.textContent = Math.round(pctLocalVal) + '%';
+
+        statProportions.textContent = `${Math.round(pctSubVal)}% / ${Math.round(pctApiVal)}% / ${Math.round(pctLocalVal)}%`;
+
+        // Active Model Families Audit
+        const activeFamilies = new Set();
+        subItems.forEach(i => { if (i.cost > 0) activeFamilies.add(i.family); });
+        apiItems.forEach(i => { if (i.cost > 0 && i.family !== 'Routing') activeFamilies.add(i.family); });
+
+        const count = activeFamilies.size;
+        activeProvidersCount.textContent = count === 1 ? '1 active model family' : `${count} active model families`;
+
+        // Redundancy intelligence
+        let noteText = '';
+        const hasOpenAI = subItems[0].cost > 0 && apiItems[0].cost > 0;
+        const hasAnthropic = subItems[1].cost > 0 && apiItems[1].cost > 0;
+        const hasGemini = subItems[2].cost > 0 && apiItems[2].cost > 0;
+
+        if (totalMonthly === 0) {
+          noteText = 'Stack is idle. Enter active subscriptions or projected API spend to review layer distribution.';
+        } else if (count >= 3 && (hasOpenAI || hasAnthropic)) {
+          noteText = 'Dual exposure detected: You are paying both a subscription seat and metered API bills to the same provider. Verify that workflows justify both.';
+        } else if (count >= 3) {
+          noteText = 'Multi-provider diversification: Broad resilience across three or more labs. Keep prompt adapters centralized.';
+        } else if (totalApi > totalSub * 1.5 && totalSub > 0) {
+          noteText = 'API-dominant pattern: API consumption outpaces seat costs. Consider whether web seat subscriptions can be dropped completely.';
+        } else if (totalLocal > 30) {
+          noteText = 'Hardware amortization factored: Local footprint offsets recurring cloud fees for high-frequency low-complexity queries.';
+        } else {
+          noteText = 'Lean stack profile. Balanced seat allocation with tightly contained metered token exposure.';
+        }
+        redundancyNote.textContent = noteText;
+
+        // Render Breakdown Table
+        renderTable(subItems, apiItems, localItems, totalMonthly);
+        if (fromUser && window.passbandScheduleToolCompleted) {
+          window.passbandScheduleToolCompleted('multi-agent', {
+            monthly: totalMonthly.toFixed(2)
+          });
+        }
+      }
+
+      function renderTable(subItems, apiItems, localItems, totalMonthly) {
+        let html = '';
+
+        const appendRow = (layer, name, role, cost) => {
+          if (cost <= 0) return;
+          const ann = cost * 12;
+          const share = totalMonthly > 0 ? ((cost / totalMonthly) * 100).toFixed(1) : '0.0';
+          html += `
+            <tr>
+              <td><span class="badge ${layer === 'Sub' ? 'keep' : layer === 'API' ? 'review' : 'cut'}">${layer}</span></td>
+              <td><strong>${escapeHtml(name)}</strong></td>
+              <td class="fine-print">${escapeHtml(role)}</td>
+              <td class="num mono">${fmt(cost)}</td>
+              <td class="num mono">${fmt(ann)}</td>
+              <td class="num mono">${share}%</td>
+            </tr>
+          `;
+        };
+
+        subItems.forEach(i => {
+          if (i.cost > 0) appendRow('Sub', `${i.name} (${i.tierName})`, i.role, i.cost);
+        });
+
+        apiItems.forEach(i => {
+          if (i.cost > 0) appendRow('API', i.name, i.role, i.cost);
+        });
+
+        localItems.forEach(i => {
+          if (i.cost > 0) appendRow('Local', i.name, i.role, i.cost);
+        });
+
+        if (!html) {
+          html = '<tr><td colspan="6" style="text-align:center; padding:1.5rem; color:var(--text-muted);">No active stack lines configured. Adjust inputs above.</td></tr>';
+        }
+
+        breakdownTbody.innerHTML = html;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Copy breakdown
+      copyBtn.addEventListener('click', () => {
+        const monthly = statMonthly.textContent;
+        const annual = statAnnual.textContent;
+        const sub = pctSub.textContent;
+        const api = pctApi.textContent;
+        const local = pctLocal.textContent;
+
+        const text = `Passband Labs · Multi-Agent Stack Estimate
+Total Monthly: ${monthly}
+Total Annual: ${annual}
+Layer Split: Subscriptions ${sub} | API ${api} | Local ${local}
+Audited at: ${window.location.href}`;
+
+        navigator.clipboard.writeText(text).then(() => {
+          copyStatus.textContent = 'Breakdown copied to clipboard.';
+          setTimeout(() => { copyStatus.textContent = ''; }, 3000);
+        }).catch(() => {
+          copyStatus.textContent = 'Failed to copy to clipboard.';
+        });
+      });
+
+      // Checklist localStorage logic
+      function loadChecklist() {
+        try {
+          const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY) || localStorage.getItem(LEGACY_CHECKLIST_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            checklistCheckboxes.forEach((cb, idx) => {
+              cb.checked = !!arr[idx];
+            });
+          }
+        } catch (e) {
+          // Ignore localStorage errors
+        }
+        updateChecklistCounter();
+      }
+
+      function saveChecklist() {
+        const state = Array.from(checklistCheckboxes).map(cb => cb.checked);
+        try {
+          localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore localStorage errors
+        }
+        updateChecklistCounter();
+      }
+
+      function updateChecklistCounter() {
+        const total = checklistCheckboxes.length;
+        const checked = Array.from(checklistCheckboxes).filter(cb => cb.checked).length;
+        checklistCounter.textContent = `${checked} of ${total} complete`;
+      }
+
+      checklistCheckboxes.forEach(cb => {
+        cb.addEventListener('change', saveChecklist);
+      });
+
+      resetChecklistBtn.addEventListener('click', () => {
+        checklistCheckboxes.forEach(cb => { cb.checked = false; });
+        saveChecklist();
+      });
+
+      function applyCatalog(catalog) {
+        if (!catalog || !window.passbandFindPlan) return;
+        const specs = [
+          [subChatgptTier, 'openai', 'go'],
+          [subChatgptTier, 'openai', 'plus'],
+          [subChatgptTier, 'openai', 'pro'],
+          [subClaudeTier, 'anthropic', 'pro'],
+          [subClaudeTier, 'anthropic', 'max'],
+          [subClaudeTier, 'anthropic', 'ultra'],
+          [subGeminiTier, 'google', 'plus'],
+          [subGeminiTier, 'google', 'pro'],
+          [subGeminiTier, 'google', 'ultra'],
+          [subGrokTier, 'xai', 'plus'],
+          [subGrokTier, 'xai', 'premium'],
+          [subGrokTier, 'xai', 'super'],
+          [subGrokTier, 'xai', 'ultra']
+        ];
+        specs.forEach(([select, providerId, planId]) => {
+          const plan = window.passbandFindPlan(catalog, providerId, planId);
+          const price = window.passbandPlanPrice(plan);
+          if (price == null) return;
+          const opt = Array.from(select.options).find((item) => item.value === String(price));
+          if (!opt) return;
+          const max = Number(plan.price_monthly_max_usd);
+          const shown = Number.isInteger(price) ? String(price) : price.toFixed(2);
+          opt.textContent = plan.name + ' ($' + shown + (Number.isFinite(max) && max > price ? '–$' + max : '') + ')';
+        });
+        const geminiPro = window.passbandPlanPrice(window.passbandFindPlan(catalog, 'google', 'pro'));
+        if (geminiPro == null) return;
+        ['lean', 'balanced', 'heavy'].forEach((name) => {
+          PRESETS[name].sub.gemini = geminiPro;
+          PRESETS[name].subTiers.gemini = String(geminiPro);
+        });
+        if (subGeminiCost.value === '19.99' || subGeminiCost.value === '20') {
+          subGeminiTier.value = String(geminiPro);
+          subGeminiCost.value = String(geminiPro);
+        }
+      }
+
+      // Initialize
+      loadChecklist();
+      window.passbandLoadPricing().then((result) => {
+        applyCatalog(result && result.data);
+        calculate(false);
+      });
+    })();
+  </script>
+</body>
+</html>
