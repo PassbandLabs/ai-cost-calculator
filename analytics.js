@@ -35,7 +35,7 @@
 
   function gumroadSlug(href) {
     try {
-      var url = new URL(href, root.location ? root.location.href : "https://ai-cost-calculator.vercel.app/");
+      var url = new URL(href, root.location ? root.location.href : "https://passband-labs-ai-cost-calculator.vercel.app/");
       var parts = url.pathname.split("/").filter(Boolean);
       return parts.length ? parts[parts.length - 1] : "";
     } catch (err) {
