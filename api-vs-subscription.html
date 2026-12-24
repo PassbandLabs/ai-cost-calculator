@@ -7,6 +7,7 @@
   <meta name="description" content="Calculate whether pay-as-you-go API or flat $20, $100, or $200 monthly subscriptions cost less for your AI usage across OpenAI, Anthropic, Gemini, and xAI." />
   <link rel="canonical" href="https://passband-labs-ai-cost-calculator.vercel.app/api-vs-subscription.html" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <script>(function(){try{var t=localStorage.getItem('pb_theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AI API vs Subscription Break-Even Calculator · Passband Labs" />
@@ -58,7 +59,13 @@
         <span class="brand-mark" aria-hidden="true">PB</span>
         <a href="./index.html" class="brand-link">Passband Labs</a>
       </p>
-      <p class="header-meta">Runs in your browser. No account.</p>
+      <div class="header-controls">
+        <p class="header-meta">Runs in your browser. No account.</p>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="true" aria-label="Switch color theme">
+          <span data-theme-icon aria-hidden="true">☀</span>
+          <span data-theme-label>Light</span>
+        </button>
+      </div>
     </div>
     <nav class="site-nav" aria-label="Calculators">
       <div class="wrap nav-row">
@@ -433,6 +440,7 @@
   <script src="./data/pricing.fallback.js"></script>
   <script src="./pricing-client.js"></script>
   <script src="./analytics.js"></script>
+  <script src="./assets/theme.js"></script>
   <script>
     (function() {
       'use strict';
