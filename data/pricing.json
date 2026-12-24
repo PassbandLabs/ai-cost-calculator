@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-24",
   "currency": "USD",
   "token_unit": "per_1m_tokens",
   "pro_bundle_usd": 24,
-  "notes": "List prices checked 2026-12-21. price_monthly_usd is the default used by the calculators. When price_monthly_max_usd is set, the published price is a range and the default is the floor. API rates are USD per 1 million tokens (input / output). Sample monthly API spends are editor defaults, not list prices.",
+  "notes": "List prices checked 2026-12-24 (Anthropic API and Cursor / Grok Build verified 2026-12-24; other providers checked 2026-12-21). price_monthly_usd is the default used by the calculators. When price_monthly_max_usd is set, the published price is a range and the default is the floor. API rates are USD per 1 million tokens (input / output). Sample monthly API spends are editor defaults, not list prices.",
   "providers": [
     {
       "id": "openai",
@@ -91,7 +91,7 @@
       "api_source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
       "sample_preset_id": "anthropic-api",
       "sample_monthly_spend_usd": 20,
-      "api_rate_note": "No Claude token rates were in the 2026-12-21 verified set. Consumer plans below are verified. Enter a custom API rate in the break-even calculator.",
+      "api_rate_note": "Verified 2026-12-24 against platform.claude.com/docs/en/about-claude/pricing. Batch is 50% off input/output. 5m cache write is 1.25x input; 1h cache write is 2x input. Haiku 5.5 prompts >100K bill at 5x the <=100K tier.",
       "plans": [
         {
           "id": "free",
@@ -143,7 +143,98 @@
           }
         }
       ],
-      "api_models": []
+      "api_models": [
+        {
+          "id": "claude-fable-5.2",
+          "name": "Claude Fable 5.2",
+          "input_per_million_usd": 8,
+          "output_per_million_usd": 40,
+          "cache_write_5m_per_million_usd": 10,
+          "cache_write_1h_per_million_usd": 16,
+          "cache_hit_per_million_usd": 0.2,
+          "fast_input_per_million_usd": 16,
+          "fast_output_per_million_usd": 80,
+          "batch_discount": 0.5,
+          "verified": true,
+          "last_verified": "2026-12-24"
+        },
+        {
+          "id": "claude-opus-5.6",
+          "name": "Claude Opus 5.6",
+          "input_per_million_usd": 4,
+          "output_per_million_usd": 20,
+          "cache_write_5m_per_million_usd": 5,
+          "cache_write_1h_per_million_usd": 8,
+          "cache_hit_per_million_usd": 0.2,
+          "fast_input_per_million_usd": 8,
+          "fast_output_per_million_usd": 40,
+          "batch_discount": 0.5,
+          "verified": true,
+          "last_verified": "2026-12-24"
+        },
+        {
+          "id": "claude-sonnet-5.6",
+          "name": "Claude Sonnet 5.6",
+          "input_per_million_usd": 2,
+          "output_per_million_usd": 10,
+          "cache_write_5m_per_million_usd": 2.5,
+          "cache_write_1h_per_million_usd": 4,
+          "cache_hit_per_million_usd": 0.1,
+          "batch_discount": 0.5,
+          "verified": true,
+          "last_verified": "2026-12-24"
+        },
+        {
+          "id": "claude-haiku-5.5",
+          "name": "Claude Haiku 5.5 (<=100K)",
+          "input_per_million_usd": 0.1,
+          "output_per_million_usd": 0.5,
+          "cache_write_5m_per_million_usd": 0.125,
+          "cache_write_1h_per_million_usd": 0.2,
+          "cache_hit_per_million_usd": 0.01,
+          "batch_discount": 0.5,
+          "verified": true,
+          "last_verified": "2026-12-24"
+        },
+        {
+          "id": "claude-haiku-5.5-long",
+          "name": "Claude Haiku 5.5 (>100K)",
+          "input_per_million_usd": 0.5,
+          "output_per_million_usd": 2.5,
+          "cache_write_5m_per_million_usd": 0.625,
+          "cache_write_1h_per_million_usd": 1.0,
+          "cache_hit_per_million_usd": 0.05,
+          "batch_discount": 0.5,
+          "verified": true,
+          "last_verified": "2026-12-24"
+        },
+        {
+          "id": "claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "input_per_million_usd": 4,
+          "output_per_million_usd": 20,
+          "cache_write_5m_per_million_usd": 5,
+          "cache_write_1h_per_million_usd": 8,
+          "cache_hit_per_million_usd": 0.2,
+          "fast_input_per_million_usd": 8,
+          "fast_output_per_million_usd": 40,
+          "batch_discount": 0.5,
+          "verified": true,
+          "last_verified": "2026-12-24"
+        },
+        {
+          "id": "claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "input_per_million_usd": 2,
+          "output_per_million_usd": 10,
+          "cache_write_5m_per_million_usd": 2.5,
+          "cache_write_1h_per_million_usd": 4,
+          "cache_hit_per_million_usd": 0.1,
+          "batch_discount": 0.5,
+          "verified": true,
+          "last_verified": "2026-12-24"
+        }
+      ]
     },
     {
       "id": "google",
@@ -208,7 +299,8 @@
     {
       "id": "xai",
       "name": "xAI",
-      "source_url": "https://x.ai/grok",
+      "source_url": "https://docs.grok.com/x-subscription/pricing",
+      "teams_source_url": "https://docs.grok.com/build/agents-window/account/teams/pricing",
       "api_source_url": "https://docs.x.ai/docs/models",
       "consumer_price_monthly_min_usd": 0,
       "consumer_price_monthly_max_usd": 200,
@@ -221,25 +313,29 @@
           "preset_id": "x-free",
           "price_monthly_usd": 0,
           "billing": "monthly",
-          "limits": { "quota_reset": "Monthly", "notes": "Consumer range starts at $0." }
+          "limits": { "quota_reset": "Monthly", "notes": "The X Subscription (Grok Build) Free tier." }
         },
         {
           "id": "plus",
           "name": "Plus",
           "preset_id": "x-plus",
           "price_monthly_usd": 8,
+          "price_annual_usd": 80,
+          "price_annual_monthly_usd": 6.67,
           "billing": "monthly",
-          "limits": { "quota_reset": "Monthly" }
+          "limits": { "quota_reset": "Monthly", "notes": "$8/mo or $80/yr." }
         },
         {
           "id": "premium",
           "name": "Premium",
           "preset_id": "x-premium",
           "price_monthly_usd": 30,
+          "price_annual_usd": 300,
+          "price_annual_monthly_usd": 25,
           "billing": "monthly",
           "limits": {
             "quota_reset": "Monthly",
-            "notes": "Includes Grok, Grok Build, and X."
+            "notes": "$30/mo or $300/yr. Includes Grok, Grok Build, and X. Third-party models (Claude/GPT/Gemini) bill at API list price from prepaid credit from request #1."
           }
         },
         {
@@ -247,18 +343,58 @@
           "name": "Super",
           "preset_id": "x-super",
           "price_monthly_usd": 100,
+          "price_annual_usd": 1000,
+          "price_annual_monthly_usd": 83.33,
           "billing": "monthly",
-          "limits": { "quota_reset": "Monthly" }
+          "limits": {
+            "quota_reset": "Monthly",
+            "notes": "$100/mo or $1,000/yr. Third-party models bill at API list price from prepaid credit from request #1."
+          }
         },
         {
           "id": "ultra",
           "name": "Ultra",
           "preset_id": "x-ultra",
           "price_monthly_usd": 200,
+          "price_annual_usd": 2000,
+          "price_annual_monthly_usd": 166.67,
           "billing": "monthly",
           "limits": {
             "quota_reset": "Monthly",
-            "notes": "Top of the verified consumer range ($0–$200)."
+            "notes": "$200/mo or $2,000/yr. Third-party models bill at API list price from prepaid credit from request #1."
+          }
+        },
+        {
+          "id": "teams-30",
+          "name": "Grok Build Teams ($30/seat)",
+          "price_monthly_usd": 30,
+          "billing": "monthly_only",
+          "unit": "seat",
+          "limits": {
+            "quota_reset": "Monthly",
+            "notes": "Monthly only ($30/seat/mo). 3P models bill at API list price from prepaid credit + $0.25/MTok on eligible 3P requests."
+          }
+        },
+        {
+          "id": "teams-100",
+          "name": "Grok Build Teams ($100/seat)",
+          "price_monthly_usd": 100,
+          "billing": "monthly_only",
+          "unit": "seat",
+          "limits": {
+            "quota_reset": "Monthly",
+            "notes": "Monthly only ($100/seat/mo). 3P models bill at API list price from prepaid credit + $0.25/MTok on eligible 3P requests."
+          }
+        },
+        {
+          "id": "teams-200",
+          "name": "Grok Build Teams ($200/seat)",
+          "price_monthly_usd": 200,
+          "billing": "monthly_only",
+          "unit": "seat",
+          "limits": {
+            "quota_reset": "Monthly",
+            "notes": "Monthly only ($200/seat/mo). 3P models bill at API list price from prepaid credit + $0.25/MTok on eligible 3P requests."
           }
         }
       ],
@@ -408,19 +544,74 @@
     },
     {
       "id": "cursor",
-      "name": "Cursor",
-      "source_url": "https://cursor.com/pricing",
+      "name": "Cursor (Legacy) / Grok Build",
+      "source_url": "https://docs.grok.com/x-subscription/pricing",
+      "legacy_source_url": "https://cursor.com/pricing",
+      "verified": true,
+      "last_verified": "2026-12-24",
+      "notes": "New self-serve plans are The X Subscription (Grok Build): Free $0, Plus $8/mo ($80/yr), Premium $30/mo ($300/yr), Super $100/mo ($1,000/yr), Ultra $200/mo ($2,000/yr); Teams $30/$100/$200 per seat/mo monthly only. Legacy Cursor plans below are for existing customers only.",
       "plans": [
         {
+          "id": "hobby-legacy",
+          "name": "Hobby (Legacy)",
+          "legacy": true,
+          "price_monthly_usd": 0,
+          "billing": "monthly",
+          "limits": { "quota_reset": "Monthly", "notes": "Legacy Cursor plan (existing customers only)." }
+        },
+        {
+          "id": "start-india-legacy",
+          "name": "Start (India, Legacy)",
+          "legacy": true,
+          "price_monthly_inr": 649,
+          "billing": "monthly",
+          "limits": { "quota_reset": "Monthly", "notes": "Legacy India-only Cursor plan (INR 649/mo, existing customers only)." }
+        },
+        {
           "id": "pro-legacy",
-          "name": "Pro Legacy",
+          "name": "Pro (Legacy)",
           "preset_id": "cursor-pro-legacy",
+          "legacy": true,
           "price_monthly_usd": 20,
           "billing": "monthly",
           "limits": {
             "quota_reset": "Monthly",
-            "notes": "Existing subscribers only. Confirm the current public ladder on the pricing page before adding a new seat."
+            "notes": "Legacy Cursor plan (existing customers only). Replaced by The X Subscription / Grok Build for new signups."
           }
+        },
+        {
+          "id": "pro-plus-legacy",
+          "name": "Pro+ (Legacy)",
+          "legacy": true,
+          "price_monthly_usd": 60,
+          "billing": "monthly",
+          "limits": { "quota_reset": "Monthly", "notes": "Legacy Cursor plan (existing customers only)." }
+        },
+        {
+          "id": "ultra-legacy",
+          "name": "Ultra (Legacy)",
+          "legacy": true,
+          "price_monthly_usd": 200,
+          "billing": "monthly",
+          "limits": { "quota_reset": "Monthly", "notes": "Legacy Cursor plan (existing customers only)." }
+        },
+        {
+          "id": "teams-standard-legacy",
+          "name": "Teams Standard (Legacy)",
+          "legacy": true,
+          "price_monthly_usd": 40,
+          "billing": "monthly",
+          "unit": "seat",
+          "limits": { "quota_reset": "Monthly", "notes": "Per seat. Legacy Cursor plan (existing customers only)." }
+        },
+        {
+          "id": "teams-premium-legacy",
+          "name": "Teams Premium (Legacy)",
+          "legacy": true,
+          "price_monthly_usd": 120,
+          "billing": "monthly",
+          "unit": "seat",
+          "limits": { "quota_reset": "Monthly", "notes": "Per seat. Legacy Cursor plan (existing customers only)." }
         }
       ],
       "api_models": []

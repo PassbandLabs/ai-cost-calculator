@@ -92,7 +92,7 @@ npx passband-cost ci-check ./passband.budget.json --github-annotations</pre>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>Passband Labs</strong> — Open AI Pricing Intelligence (MIT). Verified 2026-12-21.</div>
+      <div><strong>Passband Labs</strong> — Open AI Pricing Intelligence (MIT). Verified 2026-12-24.</div>
       <div><a href="./audit.html">Usage CSV Auditor</a> · <a href="./data/passband-finops-pricing.json">Raw passband-finops-pricing.json</a></div>
     </div>
   </footer>
@@ -121,7 +121,10 @@ npx passband-cost ci-check ./passband.budget.json --github-annotations</pre>
           (m.display_name + ' ' + m.provider_name + ' ' + m.id).toLowerCase().includes(term)
         );
         modelsBody.innerHTML = filtered.map((m) => {
-          let note = m.long_context_cliff ? '<span class="badge badge-high">&gt;272K: 2×/1.5×</span>' : '<span class="muted">Flat to ' + (m.context_window / 1000).toLocaleString() + 'K</span>';
+          let note = m.long_context_cliff ? '<span class="badge badge-high">&gt;' + Math.round(m.long_context_cliff.threshold_tokens / 1000) + 'K: ' + m.long_context_cliff.input_multiplier + '×/' + m.long_context_cliff.output_multiplier + '×</span>' : '<span class="muted">Flat to ' + (m.context_window / 1000).toLocaleString() + 'K</span>';
+          if (m.prompt_length_tiers && m.prompt_length_tiers.length > 1) {
+            note += ' <span class="badge badge-med">&gt;100K: 5× ($0.50/$2.50)</span>';
+          }
           if (m.scheduled_changes && m.scheduled_changes.length) {
             note += ' <span class="badge badge-med">Jan 12: 1.25× write</span>';
           }
