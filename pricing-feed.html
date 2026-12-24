@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verified AI Pricing JSON Feed & Catalyst Tracker — Passband Labs</title>
+  <meta name="description" content="Machine-readable, weekly-verified AI API & subscription pricing JSON across OpenAI, Anthropic, Google Gemini, xAI Grok, Perplexity, GitHub Copilot, Notion, and OpenRouter." />
+  <link rel="canonical" href="https://passband-labs-ai-cost-calculator.vercel.app/pricing-feed.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Passband Labs — Verified AI Pricing JSON Feed & Catalyst Tracker" />
+  <meta property="og:description" content="Weekly verified AI rate cards, promo expiration countdowns, CLI auditor, and GitHub Action CI cost guardrail." />
+  <meta property="og:url" content="https://passband-labs-ai-cost-calculator.vercel.app/pricing-feed.html" />
+  <meta property="og:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-home.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-home.png" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">PB</span>
+        <span>Passband Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Full Stack</a>
+        <a href="./audit.html">Usage CSV Auditor</a>
+        <a href="./gemini-cache-impact.html">Jan 12 Gemini Cache</a>
+        <a href="./pricing-feed.html" class="active">Verified Rate Cards</a>
+        <a href="./ai-coding-stack-cost.html">Coding Stack</a>
+        <a href="./api-vs-subscription.html">API vs Sub</a>
+        <a href="./multi-agent-stack-cost.html">Multi-Agent</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Open Machine-Readable Feed · Synced Weekly Against Official Provider Docs</div>
+      <h1>Verified AI Rate Cards &amp; Pricing Catalysts</h1>
+      <p class="subtitle">
+        Single source of truth behind Passband Labs FinOps tools, the <code>passband-cost</code> CLI, and the GitHub Action CI Cost Guardrail.
+        Fetch directly via <a href="./data/passband-finops-pricing.json">/data/passband-finops-pricing.json</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Upcoming Pricing Changes &amp; Promo Expirations</h2>
+      <div id="catalystsList" class="grid-2"></div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+        <h2 style="margin:0;">API Model Rate Cards</h2>
+        <input id="searchInput" type="text" placeholder="Filter provider or model..." style="max-width:260px;" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Provider</th>
+              <th class="num">Input / 1M</th>
+              <th class="num">Output / 1M</th>
+              <th class="num">Cached Read</th>
+              <th class="num">Batch</th>
+              <th>Cliff / Notes</th>
+            </tr>
+          </thead>
+          <tbody id="modelsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Plug Passband Pricing into CI or Your Repo</h2>
+      <pre class="code-box"># Fetch verified JSON rate card (includes upcoming_catalysts)
+curl -s https://passband-labs-ai-cost-calculator.vercel.app/data/passband-finops-pricing.json | jq '.upcoming_catalysts'
+
+# Run local usage CSV savings audit (zero uploads)
+npx passband-cost audit ./usage.csv
+
+# Enforce budget caps & >272K context cliff guardrails in GitHub Actions
+npx passband-cost ci-check ./passband.budget.json --github-annotations</pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Passband Labs</strong> — Open AI Pricing Intelligence (MIT). Verified 2026-12-21.</div>
+      <div><a href="./audit.html">Usage CSV Auditor</a> · <a href="./data/passband-finops-pricing.json">Raw passband-finops-pricing.json</a></div>
+    </div>
+  </footer>
+
+  <script src="./assets/analytics.js"></script>
+  <script src="./assets/engine.js"></script>
+  <script>
+    (function () {
+      let allModels = [];
+      const modelsBody = document.getElementById('modelsBody');
+      const searchInput = document.getElementById('searchInput');
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderModels(q) {
+        const term = (q || '').toLowerCase();
+        const filtered = allModels.filter((m) =>
+          (m.display_name + ' ' + m.provider_name + ' ' + m.id).toLowerCase().includes(term)
+        );
+        modelsBody.innerHTML = filtered.map((m) => {
+          let note = m.long_context_cliff ? '<span class="badge badge-high">&gt;272K: 2×/1.5×</span>' : '<span class="muted">Flat to ' + (m.context_window / 1000).toLocaleString() + 'K</span>';
+          if (m.scheduled_changes && m.scheduled_changes.length) {
+            note += ' <span class="badge badge-med">Jan 12: 1.25× write</span>';
+          }
+          if (m.verified === false) {
+            note += ' <span class="badge badge-info">Ref benchmark</span>';
+          }
+          return '<tr><td><strong>' + esc(m.display_name) + '</strong><div class="mono muted" style="font-size:0.75rem;">' + esc(m.id) + '</div></td><td>' +
+            esc(m.provider_name) + '</td><td class="num">$' + m.input_per_1m.toFixed(3).replace(/0$/, '') + '</td><td class="num">$' +
+            m.output_per_1m.toFixed(2) + '</td><td class="num">' + Math.round((1 - (m.cached_input_multiplier || 1)) * 100) +
+            '% off</td><td class="num">' + Math.round((m.batch_discount || 0) * 100) + '% off</td><td>' + note + '</td></tr>';
+        }).join('');
+      }
+
+      PassbandEngine.loadPricing().then((p) => {
+        allModels = p.api_models || [];
+        renderModels('');
+        const now = new Date();
+        document.getElementById('catalystsList').innerHTML = (p.upcoming_catalysts || []).map((c) => {
+          const days = Math.ceil((new Date(c.effective_date + 'T00:00:00Z') - now) / (1000 * 60 * 60 * 24));
+          const bClass = c.severity === 'high' ? 'badge-high' : c.severity === 'medium' ? 'badge-med' : 'badge-info';
+          return '<div class="kpi-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span class="badge ' +
+            bClass + '">' + esc(c.effective_date) + ' (' + (days >= 0 ? 'in ' + days + 'd' : 'live') + ')</span><span class="mono muted" style="font-size:0.75rem;">' +
+            esc(c.provider) + '</span></div><div style="font-weight:700; margin-bottom:4px;">' + esc(c.title) + '</div><div class="muted" style="font-size:0.85rem;">' +
+            esc(c.impact_summary) + '</div></div>';
+        }).join('');
+      });
+
+      searchInput.addEventListener('input', () => renderModels(searchInput.value));
+    })();
+  </script>
+</body>
+</html>

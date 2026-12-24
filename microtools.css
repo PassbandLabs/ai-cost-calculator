@@ -15,14 +15,14 @@
 /* Shared calculator navigation bar */
 .site-nav {
   border-top: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 75%, var(--paper));
+  background: rgba(17, 24, 39, 0.78);
 }
 
 .nav-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 20px;
+  gap: 6px 18px;
   padding: 10px 0;
 }
 
@@ -43,7 +43,7 @@
 }
 
 .nav-row a[aria-current="page"] {
-  color: var(--pine);
+  color: var(--keep);
   font-weight: 600;
   border-bottom-color: var(--pine);
 }
@@ -368,7 +368,8 @@
 .mt-pill.active {
   border-color: var(--pine);
   background: var(--pine);
-  color: var(--surface);
+  color: #03150e;
+  font-weight: 600;
 }
 
 /* Comparison bars (API vs Subscription) */

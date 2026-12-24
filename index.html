@@ -22,7 +22,9 @@
     <meta property="og:title" content="AI Subscription &amp; Agent Cost Calculator · Passband Labs" />
     <meta property="og:description" content="Add the AI plans and API spend you pay for across accounts. See monthly and yearly spend, overlapping tools, and cost per hour saved. Runs in your browser." />
     <meta property="og:url" content="https://passband-labs-ai-cost-calculator.vercel.app/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-home.png" />
+    <meta name="twitter:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-home.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="./microtools.css" />
     <script type="application/ld+json">
       {
@@ -55,7 +57,7 @@
     <header class="site-header">
       <div class="wrap header-row">
         <p class="kicker">
-          <span class="kicker-tick" aria-hidden="true"></span>
+          <span class="brand-mark" aria-hidden="true">PB</span>
           Passband Labs
         </p>
         <p class="header-meta">Runs in your browser. No account.</p>
@@ -63,9 +65,12 @@
       <nav class="site-nav" aria-label="Calculators">
         <div class="wrap nav-row">
           <a href="./index.html" aria-current="page">Full Stack</a>
+          <a href="./audit.html">Usage CSV Auditor</a>
+          <a href="./gemini-cache-impact.html">Jan 12 Gemini Cache</a>
+          <a href="./pricing-feed.html">Verified Rate Cards</a>
           <a href="./ai-coding-stack-cost.html">Coding Stack</a>
-          <a href="./api-vs-subscription.html">API vs Subscription</a>
-          <a href="./multi-agent-stack-cost.html">Multi-Agent Stack</a>
+          <a href="./api-vs-subscription.html">API vs Sub</a>
+          <a href="./multi-agent-stack-cost.html">Multi-Agent</a>
         </div>
       </nav>
     </header>
@@ -78,7 +83,7 @@
           aria-hidden="true"
           focusable="false"
         >
-          <g fill="none" stroke="#161817" stroke-width="1.2">
+          <g fill="none" stroke="#38bdf8" stroke-width="1.2">
             <rect x="18" y="18" width="184" height="184" />
             <rect x="34" y="34" width="152" height="152" />
             <circle cx="110" cy="110" r="46" />
@@ -97,7 +102,7 @@
           <text
             x="214"
             y="128"
-            fill="#161817"
+            fill="#38bdf8"
             font-family="Inter, sans-serif"
             font-size="18"
             font-weight="600"
@@ -246,7 +251,7 @@
               aria-hidden="true"
               focusable="false"
             >
-              <g fill="none" stroke="#2E5E4E" stroke-width="1.4">
+              <g fill="none" stroke="#10b981" stroke-width="1.4">
                 <rect x="16" y="16" width="148" height="148" />
                 <circle cx="78" cy="86" r="34" />
                 <path d="M102 110 L128 136" />
@@ -345,10 +350,49 @@
           </section>
         </aside>
       </div>
+
+      <section class="wrap tools-strip-wrap" aria-label="FinOps and Audit Tools">
+        <div class="panel marked">
+          <span class="reg-mark tl" aria-hidden="true"></span>
+          <span class="reg-mark tr" aria-hidden="true"></span>
+          <span class="reg-mark bl" aria-hidden="true"></span>
+          <span class="reg-mark br" aria-hidden="true"></span>
+          <div class="panel-head">
+            <p class="kicker">
+              <span class="kicker-tick" aria-hidden="true"></span>
+              Passband FinOps Suite
+            </p>
+            <h2>More zero-upload cost &amp; audit tools</h2>
+          </div>
+          <div class="tools-strip-grid">
+            <a class="tool-nav-card" href="./audit.html">
+              <div>
+                <h3>Usage CSV Auditor</h3>
+                <p>Drop an OpenAI, Anthropic, Gemini, or OpenRouter CSV to catch &gt;272K cliffs, Batch savings, and cache waste locally.</p>
+              </div>
+              <span class="tool-nav-cta">Open CSV Auditor →</span>
+            </a>
+            <a class="tool-nav-card" href="./gemini-cache-impact.html">
+              <div>
+                <h3>Jan 12 Gemini Cache Tool</h3>
+                <p>Model Google Gemini 4&rsquo;s 1.25× cache write pricing change and check your exact break-even reuse ratio.</p>
+              </div>
+              <span class="tool-nav-cta">Model Cache Impact →</span>
+            </a>
+            <a class="tool-nav-card" href="./pricing-feed.html">
+              <div>
+                <h3>Verified Rate Cards &amp; Catalysts</h3>
+                <p>Browse verified model rate cards, upcoming promo expirations, and fetch the machine-readable JSON feed.</p>
+              </div>
+              <span class="tool-nav-cta">Explore Rate Cards →</span>
+            </a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer wrap">
-      <p>Passband Labs</p>
+      <p>Passband Labs · <a href="./audit.html">Usage CSV Auditor</a> · <a href="./gemini-cache-impact.html">Jan 12 Gemini Cache</a> · <a href="./pricing-feed.html">Rate Cards</a> · <a href="./ai-coding-stack-cost.html">Coding Stack</a> · <a href="./api-vs-subscription.html">API vs Sub</a> · <a href="./multi-agent-stack-cost.html">Multi-Agent</a></p>
       <p>Preset prices checked Dec 2026 — click any price to match your bill. Your data stays in your browser.</p>
     </footer>
 

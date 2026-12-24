@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Bill & Usage Log Auditor — Passband Labs</title>
+  <meta name="description" content="Drop your OpenAI, Anthropic, Gemini, or OpenRouter usage CSV to uncover exact dollar savings from >272K cliff fixes, prompt caching, Batch API, and model routing. 100% local in your browser." />
+  <link rel="canonical" href="https://passband-labs-ai-cost-calculator.vercel.app/audit.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI Bill &amp; Usage Log Auditor — Cut Up to ~80% on Sample Stacks" />
+  <meta property="og:description" content="100% private browser-based LLM FinOps auditor. Replay real API usage CSVs against verified Dec 2026 rate cards." />
+  <meta property="og:url" content="https://passband-labs-ai-cost-calculator.vercel.app/audit.html" />
+  <meta property="og:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-audit.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Bill & Usage Log Auditor — Passband Labs" />
+  <meta name="twitter:description" content="Drop your OpenAI/Gemini/Claude usage CSV. Runs 100% locally. Spot >272K context cliffs, Jan 12 Gemini cache write shocks, and routing savings." />
+  <meta name="twitter:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-audit.png" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">PB</span>
+        <span>Passband Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Full Stack</a>
+        <a href="./audit.html" class="active">Usage CSV Auditor</a>
+        <a href="./gemini-cache-impact.html">Jan 12 Gemini Cache</a>
+        <a href="./pricing-feed.html">Verified Rate Cards</a>
+        <a href="./ai-coding-stack-cost.html">Coding Stack</a>
+        <a href="./api-vs-subscription.html">API vs Sub</a>
+        <a href="./multi-agent-stack-cost.html">Multi-Agent</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">100% Browser-Local · Zero API Keys · Zero Uploads</div>
+      <h1>AI Bill &amp; Usage Log Auditor</h1>
+      <p class="subtitle">
+        Drop an OpenAI, Anthropic, Gemini, or OpenRouter usage CSV/JSON export to generate an instant savings blueprint:
+        flags <strong>&gt;272K long-context cliffs</strong>, models <strong>Jan 12, 2027 Gemini 1.25× cache write pricing</strong>,
+        quantifies <strong>50% Batch/Flex</strong> and <strong>model routing</strong> savings, and catches subscription credit arbitrage (the default OpenAI sample uncovers ~80% recoverable savings).
+      </p>
+    </section>
+
+    <section class="card no-print">
+      <div class="grid-2">
+        <div>
+          <h2>1. Load Usage Log (CSV or JSON)</h2>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload usage CSV or JSON">
+            <div style="font-weight:600; margin-bottom:6px;">Drag &amp; drop CSV or JSON usage export here</div>
+            <div class="muted" style="font-size:0.85rem; margin-bottom:12px;">Supports OpenAI, Anthropic, Gemini, OpenRouter, or custom token logs</div>
+            <input type="file" id="fileInput" accept=".csv,.json,.txt" class="hidden" />
+            <button type="button" class="btn btn-sm" id="browseBtn">Choose File</button>
+          </div>
+          <div style="margin-top:12px;">
+            <div class="muted" style="font-size:0.8rem; margin-bottom:6px;">Or test immediately with a realistic production log:</div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" data-sample="openai">OpenAI Multi-Agent</button>
+              <button type="button" class="btn btn-sm" data-sample="gemini">Gemini 4 Cache-Heavy</button>
+              <button type="button" class="btn btn-sm" data-sample="anthropic">Claude + Grok Stack</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2>2. Paste Raw CSV / Tune Assumptions</h2>
+          <label for="csvText">CSV / JSON input (editable live)</label>
+          <textarea id="csvText" placeholder="model,endpoint,requests,input_tokens,cached_input_tokens,output_tokens,avg_context_tokens,is_async_batchable"></textarea>
+          <div class="grid-2" style="margin-top:12px;">
+            <div>
+              <label for="cacheSlider">Target Cache Hit Rate: <strong id="cacheVal" class="mono">65%</strong></label>
+              <input id="cacheSlider" type="range" min="30" max="90" value="65" step="5" />
+            </div>
+            <div>
+              <label for="routeSlider">Short-Prompt Routing Share: <strong id="routeVal" class="mono">70%</strong></label>
+              <input id="routeSlider" type="range" min="20" max="90" value="70" step="5" />
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:12px;">
+            <button type="button" class="btn btn-primary" id="runBtn">Run Savings Audit</button>
+            <button type="button" class="btn btn-sm" id="copyMdBtn">Copy Markdown Brief</button>
+            <button type="button" class="btn btn-sm" id="downloadJsonBtn">Download JSON</button>
+            <button type="button" class="btn btn-sm btn-accent" id="exportBudgetJsonBtn">Export passband.budget.json</button>
+            <button type="button" class="btn btn-sm" id="printBtn">Print / Save PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="hidden">
+      <div class="grid-4" style="margin-bottom:20px;">
+        <div class="kpi-card">
+          <div class="kpi-label">Current Monthly Spend</div>
+          <div class="kpi-value" id="kpiCurrent">$0.00</div>
+          <div class="kpi-sub" id="kpiRecords">0 workloads analyzed</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Optimized Spend (Realistic)</div>
+          <div class="kpi-value" id="kpiOptimized">$0.00</div>
+          <div class="kpi-sub">Sequential, zero double-counting</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Recoverable Monthly Savings</div>
+          <div class="kpi-value savings" id="kpiSavings">$0.00</div>
+          <div class="kpi-sub" id="kpiSavingsPct">0% bill reduction</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Annualized Savings</div>
+          <div class="kpi-value savings" id="kpiAnnual">$0.00</div>
+          <div class="kpi-sub" id="kpiJan12Sub">Verified Dec 2026 rate cards</div>
+        </div>
+      </div>
+
+      <div id="jan12Callout" class="callout warn hidden"></div>
+      <div id="arbitrageCallout" class="callout hidden"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Savings Breakdown by Lever (Standalone)</h2>
+          <p class="muted" style="font-size:0.84rem; margin-top:-6px; margin-bottom:16px;">
+            Each bar shows standalone impact; the headline "Optimized Spend" above applies levers sequentially so savings are never double-counted.
+          </p>
+          <div id="leversContainer"></div>
+        </div>
+
+        <div class="card">
+          <h2>Top Prioritized Engineering Actions</h2>
+          <div id="findingsContainer"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Endpoint-by-Endpoint Audit Table</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Workload / Endpoint</th>
+                <th>Model</th>
+                <th class="num">Requests</th>
+                <th class="num">Avg Context</th>
+                <th>Cliff</th>
+                <th class="num">Current / mo</th>
+                <th class="num">Optimized / mo</th>
+                <th class="num">Save / mo</th>
+              </tr>
+            </thead>
+            <tbody id="rowsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <h2>Automate This Audit in CI / Terminal</h2>
+        <p class="muted" style="font-size:0.9rem; margin-top:-4px;">
+          Run the exact same zero-dependency engine locally on production exports or block budget regressions in GitHub Pull Requests:
+        </p>
+        <pre class="code-box">npx passband-cost audit ./usage-export.csv --format md
+npx passband-cost ci-check ./passband.budget.json --github-annotations</pre>
+      </div>
+
+      <div class="cta-strip no-print">
+        <div>
+          <h3 style="margin:0 0 6px;">Want Ongoing Spend Controls &amp; Operator Systems?</h3>
+          <p class="muted" style="margin:0; max-width:620px; font-size:0.92rem;">
+            Grab the <strong>Passband Labs Pro Bundle ($24)</strong> for full AI workflow &amp; spend tracking templates,
+            or explore our open-source rate-card JSON &amp; GitHub Action CI Cost Guardrail to keep every PR inside budget.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" data-passband-cta="audit_pro_bundle" href="https://passbandlabs.gumroad.com/l/vnsos">Get Pro Bundle ($24)</a>
+          <a class="btn" data-passband-cta="audit_tracker" href="https://passbandlabs.gumroad.com/l/dldrdm">AI Spend Tracker ($9)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Passband Labs</strong> — Verified AI Cost Intelligence &amp; FinOps Tools. Rate cards verified 2026-12-21.</div>
+      <div>
+        <a href="./pricing-feed.html">JSON Rate Cards</a> ·
+        <a href="./gemini-cache-impact.html">Jan 12 Gemini Cache Tool</a> ·
+        <a data-passband-cta="footer_store" href="https://passbandlabs.gumroad.com">Storefront</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/analytics.js"></script>
+  <script src="./assets/engine.js"></script>
+  <script>
+    (function () {
+      const SAMPLES = {
+        openai: `date,model,endpoint,requests,input_tokens,cached_input_tokens,output_tokens,avg_context_tokens,is_async_batchable
+2026-12-01,gpt-6.3-astra,code-review-agent,420,126000000,12000000,18500000,300000,true
+2026-12-02,gpt-6.3-astra,customer-support-triage,2800,14000000,0,4200000,5000,false
+2026-12-03,gpt-6.3-astra,nightly-eval-suite,650,214500000,0,26000000,330000,true
+2026-12-04,gpt-6.2-sol,doc-summarizer,1900,57000000,4000000,14250000,30000,true
+2026-12-05,gpt-6.2-sol,sql-copilot,1400,28000000,2000000,8400000,20000,false
+2026-12-06,gpt-6-luna,classification-router,45000,90000000,10000000,4500000,2000,false
+2026-12-07,gpt-6.3-astra,pr-architecture-audit,310,99200000,5000000,12400000,320000,true
+2026-12-08,gpt-6.3-astra,email-draft-helper,3100,12400000,0,6200000,4000,false`,
+        gemini: `date,model,endpoint,requests,input_tokens,cached_input_tokens,cache_write_tokens,output_tokens,avg_context_tokens,is_async_batchable
+2026-12-01,gemini-4-carbon,research-synthesis,900,144000000,48000000,96000000,16200000,160000,true
+2026-12-02,gemini-4-carbon,knowledge-base-qa,3400,204000000,150000000,54000000,13600000,60000,false
+2026-12-03,gemini-4-neon,contract-extractor,2100,126000000,24000000,102000000,18900000,60000,true
+2026-12-04,gemini-4-neon,realtime-assistant,4800,38400000,4000000,34400000,14400000,8000,false
+2026-12-05,gemini-4-helium,bulk-tagging,18000,90000000,30000000,60000000,9000000,5000,true`,
+        anthropic: `date,model,endpoint,requests,input_tokens,cached_input_tokens,output_tokens,avg_context_tokens,is_async_batchable
+2026-12-01,claude-opus-5.5,founder-coding-agent,180,14400000,1500000,2700000,80000,false
+2026-12-02,claude-sonnet-5.5,pr-review-bot,950,38000000,4000000,7600000,40000,true
+2026-12-03,claude-sonnet-5.5,support-replies,2200,11000000,0,4400000,5000,false
+2026-12-04,grok-4.7,x-trend-monitor,1600,32000000,0,6400000,20000,true`
+      };
+
+      let pricingData = null;
+      let latestReport = null;
+      let latestRecords = [];
+
+      const csvText = document.getElementById('csvText');
+      const cacheSlider = document.getElementById('cacheSlider');
+      const routeSlider = document.getElementById('routeSlider');
+      const cacheVal = document.getElementById('cacheVal');
+      const routeVal = document.getElementById('routeVal');
+      const resultsSection = document.getElementById('resultsSection');
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderReport(rep) {
+        latestReport = rep;
+        resultsSection.classList.remove('hidden');
+        const s = rep.summary;
+        document.getElementById('kpiCurrent').textContent = PassbandEngine.fmtUsd(s.current_spend_usd);
+        document.getElementById('kpiRecords').textContent = rep.records_analyzed + ' workloads analyzed';
+        document.getElementById('kpiOptimized').textContent = PassbandEngine.fmtUsd(s.optimized_spend_usd);
+        document.getElementById('kpiSavings').textContent = PassbandEngine.fmtUsd(s.savings_usd);
+        document.getElementById('kpiSavingsPct').textContent = s.savings_pct.toFixed(1) + '% recoverable reduction';
+        document.getElementById('kpiAnnual').textContent = PassbandEngine.fmtUsd(s.annualized_savings_usd);
+
+        const jan12El = document.getElementById('jan12Callout');
+        if (s.jan12_shock_usd > 0.5) {
+          jan12El.classList.remove('hidden');
+          jan12El.innerHTML = '<strong>Jan 12, 2027 Gemini Cache Write Warning:</strong> Without tuning cache reuse, your current Gemini workload will increase by <strong>+' +
+            PassbandEngine.fmtUsd(s.jan12_shock_usd) + '/mo</strong> (+' + PassbandEngine.fmtUsd(s.jan12_shock_usd * 12) +
+            '/yr) when 1.25× cache write pricing takes effect. <a href="./gemini-cache-impact.html">Open Gemini Cache Impact Calculator →</a>';
+          document.getElementById('kpiJan12Sub').textContent = 'Jan 12 shock: +' + PassbandEngine.fmtUsd(s.jan12_shock_usd) + '/mo';
+        } else {
+          jan12El.classList.add('hidden');
+          document.getElementById('kpiJan12Sub').textContent = 'Verified Dec 2026 rate cards';
+        }
+
+        const arbEl = document.getElementById('arbitrageCallout');
+        if (rep.arbitrage.length > 0) {
+          arbEl.classList.remove('hidden');
+          arbEl.innerHTML = '<strong>Subscription Credit Arbitrage Found:</strong> ' + rep.arbitrage.map((a) => esc(a.detail)).join(' ');
+        } else {
+          arbEl.classList.add('hidden');
+        }
+
+        const levers = [
+          { label: 'Long-Context Cliff Avoidance (>272K)', val: rep.levers.long_context_cliff_usd },
+          { label: 'Batch / Flex Async Migration (50% off)', val: rep.levers.batch_api_usd },
+          { label: 'Prompt Caching Optimization', val: rep.levers.prompt_caching_usd },
+          { label: 'Short-Prompt Model Routing', val: rep.levers.model_routing_usd }
+        ];
+        const maxLever = Math.max(1, ...levers.map((l) => l.val));
+        document.getElementById('leversContainer').innerHTML = levers.map((l) => {
+          const pct = Math.min(100, (l.val / maxLever) * 100);
+          return '<div class="lever-row"><div class="lever-head"><span>' + esc(l.label) + '</span><strong class="mono">' +
+            PassbandEngine.fmtUsd(l.val) + '/mo</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + pct.toFixed(1) + '%"></div></div></div>';
+        }).join('');
+
+        const top = rep.top_findings.slice(0, 5);
+        document.getElementById('findingsContainer').innerHTML = top.length ? top.map((f) => {
+          const bClass = f.severity === 'high' ? 'badge-high' : 'badge-med';
+          return '<div style="padding:10px 0; border-bottom:1px solid var(--border);"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span><span class="badge ' +
+            bClass + '">' + esc(f.lever) + '</span> <strong>' + esc(f.endpoint) + '</strong></span><strong class="mono" style="color:var(--signal);">-' +
+            PassbandEngine.fmtUsd(f.monthly_savings_usd) + '/mo</strong></div><div class="muted" style="font-size:0.84rem; margin-top:4px;">' + esc(f.detail) + '</div></div>';
+        }).join('') : '<div class="muted">No major waste flags detected on this dataset.</div>';
+
+        document.getElementById('rowsTbody').innerHTML = rep.rows.map((r) => {
+          return '<tr><td><strong>' + esc(r.endpoint) + '</strong></td><td>' + esc(r.model) + '</td><td class="num">' + r.requests.toLocaleString() +
+            '</td><td class="num">' + r.avg_context_tokens.toLocaleString() + '</td><td>' +
+            (r.hit_long_cliff ? '<span class="badge badge-high">&gt;272K Cliff</span>' : '<span class="badge badge-ok">OK</span>') +
+            '</td><td class="num">' + PassbandEngine.fmtUsd(r.current_usd) + '</td><td class="num">' + PassbandEngine.fmtUsd(r.optimized_usd) +
+            '</td><td class="num" style="color:var(--signal);font-weight:700;">' + PassbandEngine.fmtUsd(r.savings_usd) + '</td></tr>';
+        }).join('');
+
+        if (window.PassbandAnalytics) {
+          window.PassbandAnalytics.trackEvent('tool_completed', {
+            slug: 'audit',
+            workloads: rep.records_analyzed,
+            savings_pct: Math.round(s.savings_pct)
+          });
+        }
+      }
+
+      function executeAudit() {
+        if (!pricingData) return;
+        const records = PassbandEngine.parseUsageData(csvText.value);
+        if (!records.length) {
+          alert('Paste or upload a valid CSV/JSON usage log with at least one row.');
+          return;
+        }
+        latestRecords = records;
+        const rep = PassbandEngine.auditUsage(records, pricingData, {
+          targetCacheHitRate: Number(cacheSlider.value) / 100,
+          routingShare: Number(routeSlider.value) / 100
+        });
+        renderReport(rep);
+      }
+
+      function buildCiBudgetConfig(records, rep) {
+        const knownModels = new Set((pricingData && pricingData.api_models ? pricingData.api_models : []).map((m) => m.id));
+        const validRecs = records.filter((r) => knownModels.has(r.model));
+        const allowedModels = Array.from(new Set(validRecs.map((r) => r.model)));
+        const rowMap = {};
+        (rep.rows || []).forEach((row) => { rowMap[row.endpoint] = row; });
+
+        return {
+          project: 'audited-ai-workloads',
+          max_monthly_usd: Math.max(50, Math.ceil((rep.summary.current_spend_usd * 1.1) / 50) * 50),
+          block_long_context_cliff: true,
+          allowed_models: allowedModels,
+          workloads: validRecs.map((rec) => {
+            const reqs = Math.max(1, Math.round(rec.requests || 1));
+            const totalIn = Math.max(0, rec.input_tokens || 0);
+            const hitRate = totalIn > 0 ? Math.min(1, Math.max(0, (rec.cached_input_tokens || 0) / totalIn)) : 0;
+            const writeRate = totalIn > 0 ? Math.min(1 - hitRate, Math.max(0, (rec.cache_write_tokens || 0) / totalIn)) : 0;
+            const row = rowMap[rec.endpoint];
+            const estUsd = row ? row.current_usd : 100;
+            return {
+              name: rec.endpoint,
+              model: rec.model,
+              monthly_requests: reqs,
+              avg_input_tokens: Math.max(100, Math.round(rec.avg_context_tokens || (totalIn / reqs))),
+              avg_output_tokens: Math.max(10, Math.round((rec.output_tokens || 0) / reqs)),
+              cache_hit_rate: Math.round(hitRate * 100) / 100,
+              cache_write_rate: Math.round(writeRate * 100) / 100,
+              use_batch: Boolean(rec.is_async_batchable),
+              max_workload_usd: Math.max(25, Math.ceil((estUsd * 1.2) / 10) * 10)
+            };
+          })
+        };
+      }
+
+      function buildMarkdown(rep) {
+        const s = rep.summary;
+        const lines = [
+          '# Passband Labs — AI Spend & Savings Audit Blueprint',
+          '',
+          '- **Workloads analyzed:** ' + rep.records_analyzed,
+          '- **Current spend:** ' + PassbandEngine.fmtUsd(s.current_spend_usd) + '/mo',
+          '- **Optimized spend:** ' + PassbandEngine.fmtUsd(s.optimized_spend_usd) + '/mo',
+          '- **Recoverable savings:** **' + PassbandEngine.fmtUsd(s.savings_usd) + '/mo** (' + s.savings_pct.toFixed(1) + '%, ' + PassbandEngine.fmtUsd(s.annualized_savings_usd) + '/yr)',
+          '',
+          '## Top Engineering Actions'
+        ];
+        rep.top_findings.slice(0, 6).forEach((f, idx) => {
+          lines.push((idx + 1) + '. **[' + f.lever + '] ' + f.endpoint + ' (' + f.model + ') — Save ' + PassbandEngine.fmtUsd(f.monthly_savings_usd) + '/mo:** ' + f.detail);
+        });
+        lines.push('', '_Audited locally with Passband Labs: https://passband-labs-ai-cost-calculator.vercel.app/audit.html_');
+        return lines.join('\n');
+      }
+
+      // Wire events
+      document.querySelectorAll('[data-sample]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          csvText.value = SAMPLES[btn.dataset.sample];
+          executeAudit();
+        });
+      });
+
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fileInput');
+      document.getElementById('browseBtn').addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener('change', () => { if (fileInput.files && fileInput.files[0]) readFile(fileInput.files[0]); });
+
+      function readFile(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          csvText.value = String(reader.result || '');
+          executeAudit();
+        };
+        reader.readAsText(file);
+      }
+
+      cacheSlider.addEventListener('input', () => { cacheVal.textContent = cacheSlider.value + '%'; if (latestReport) executeAudit(); });
+      routeSlider.addEventListener('input', () => { routeVal.textContent = routeSlider.value + '%'; if (latestReport) executeAudit(); });
+      document.getElementById('runBtn').addEventListener('click', executeAudit);
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('copyMdBtn').addEventListener('click', () => {
+        if (!latestReport) return;
+        navigator.clipboard.writeText(buildMarkdown(latestReport)).then(() => {
+          const btn = document.getElementById('copyMdBtn');
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
+      });
+
+      document.getElementById('downloadJsonBtn').addEventListener('click', () => {
+        if (!latestReport) return;
+        const blob = new Blob([JSON.stringify(latestReport, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'passband-ai-audit-report.json';
+        a.click();
+      });
+
+      document.getElementById('exportBudgetJsonBtn').addEventListener('click', () => {
+        if (!latestReport || !latestRecords.length) return;
+        const cfg = buildCiBudgetConfig(latestRecords, latestReport);
+        const blob = new Blob([JSON.stringify(cfg, null, 2) + '\n'], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'passband.budget.json';
+        a.click();
+        if (window.PassbandAnalytics) {
+          window.PassbandAnalytics.trackEvent('export_ci_budget', {
+            slug: 'audit',
+            workloads: cfg.workloads.length
+          });
+        }
+      });
+
+      PassbandEngine.loadPricing().then((p) => {
+        pricingData = p;
+        csvText.value = SAMPLES.openai;
+        executeAudit();
+      });
+    })();
+  </script>
+</body>
+</html>

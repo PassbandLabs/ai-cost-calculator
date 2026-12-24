@@ -1,22 +1,30 @@
 :root {
-  --paper: #f6f5f0;
-  --surface: #fbfaf6;
-  --surface-2: #eeede7;
-  --ink: #161817;
-  --secondary: #595a58;
-  --muted: #6b6c69;
-  --line: #d7d6d2;
-  --grid: #eae9e4;
-  --pine: #2e5e4e;
-  --keep: #2f6b4a;
-  --keep-soft: #e7f0ea;
-  --review: #7a4f10;
-  --review-soft: #f4ebd8;
-  --cut: #a33b2b;
-  --cut-soft: #f6e6e2;
-  --sans: "Inter", system-ui, sans-serif;
+  --paper: #090d16;
+  --surface: #141c2c;
+  --surface-2: #111827;
+  --ink: #f3f6fc;
+  --secondary: #94a3b8;
+  --muted: #64748b;
+  --text-muted: #94a3b8;
+  --line: #223049;
+  --grid: rgba(34, 48, 73, 0.28);
+  --pine: #10b981;
+  --accent: #38bdf8;
+  --keep: #34d399;
+  --keep-soft: rgba(16, 185, 129, 0.14);
+  --review: #fbbf24;
+  --review-soft: rgba(245, 158, 11, 0.14);
+  --cut: #f87171;
+  --cut-soft: rgba(239, 68, 68, 0.14);
+  --c-accent-dark: #34d399;
+  --c-review: #fbbf24;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
-  --radius: 4px;
+  --radius: 8px;
 }
 
 *,
@@ -72,9 +80,28 @@ body {
 }
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 50;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  background: rgba(9, 13, 22, 0.92);
+  backdrop-filter: blur(10px);
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #10b981, #38bdf8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #03150e;
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  flex-shrink: 0;
 }
 
 .header-row {
@@ -395,19 +422,19 @@ button:focus-visible {
 .badge.keep {
   background: var(--keep-soft);
   color: var(--keep);
-  border-color: #c5d9cc;
+  border-color: rgba(16, 185, 129, 0.35);
 }
 
 .badge.review {
   background: var(--review-soft);
   color: var(--review);
-  border-color: #e0d0ae;
+  border-color: rgba(245, 158, 11, 0.35);
 }
 
 .badge.cut {
   background: var(--cut-soft);
   color: var(--cut);
-  border-color: #e4c4be;
+  border-color: rgba(239, 68, 68, 0.35);
 }
 
 .custom-form {
@@ -440,17 +467,22 @@ button:focus-visible {
   border: 1px solid var(--pine);
   border-radius: var(--radius);
   background: var(--pine);
-  color: var(--surface);
+  color: #03150e;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 .button.secondary {
   background: transparent;
-  color: var(--pine);
+  color: var(--keep);
 }
 
 .button:hover,
 .button:focus-visible {
-  filter: brightness(0.96);
+  filter: brightness(1.08);
 }
 
 .text-button {
@@ -501,7 +533,7 @@ button:focus-visible {
 .overlap-box {
   margin-top: 16px;
   padding: 12px;
-  border: 1px solid #e0d0ae;
+  border: 1px solid rgba(245, 158, 11, 0.35);
   border-radius: var(--radius);
   background: var(--review-soft);
   color: var(--ink);
@@ -780,7 +812,57 @@ button:focus-visible {
 .filter-pill[aria-pressed="true"] {
   border-color: var(--pine);
   background: var(--pine);
-  color: var(--surface);
+  color: #03150e;
+  font-weight: 600;
+}
+
+.tools-strip-wrap {
+  padding-bottom: 40px;
+}
+
+.tools-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.tool-nav-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.tool-nav-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.tool-nav-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.tool-nav-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--secondary);
+}
+
+.tool-nav-cta {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--keep);
 }
 
 .type-split {
