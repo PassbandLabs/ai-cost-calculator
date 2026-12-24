@@ -15,7 +15,7 @@
 /* Shared calculator navigation bar */
 .site-nav {
   border-top: 1px solid var(--line);
-  background: rgba(17, 24, 39, 0.78);
+  background: var(--nav-bg);
 }
 
 .nav-row {
@@ -368,7 +368,7 @@
 .mt-pill.active {
   border-color: var(--pine);
   background: var(--pine);
-  color: #03150e;
+  color: var(--btn-text-on);
   font-weight: 600;
 }
 

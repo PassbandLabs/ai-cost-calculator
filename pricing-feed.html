@@ -13,6 +13,7 @@
   <meta property="og:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-home.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-home.png" />
+  <script>(function(){try{var t=localStorage.getItem('pb_theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="./assets/style.css" />
 </head>
 <body>
@@ -30,6 +31,10 @@
         <a href="./ai-coding-stack-cost.html">Coding Stack</a>
         <a href="./api-vs-subscription.html">API vs Sub</a>
         <a href="./multi-agent-stack-cost.html">Multi-Agent</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="true" aria-label="Switch color theme">
+          <span data-theme-icon aria-hidden="true">☀</span>
+          <span data-theme-label>Light</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -93,6 +98,7 @@ npx passband-cost ci-check ./passband.budget.json --github-annotations</pre>
   </footer>
 
   <script src="./assets/analytics.js"></script>
+  <script src="./assets/theme.js"></script>
   <script src="./assets/engine.js"></script>
   <script>
     (function () {
