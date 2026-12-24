@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 4 Jan 12, 2027 Cache Write Pricing Calculator (1.25× Impact) — Passband Labs</title>
+  <meta name="description" content="Model how Google Gemini 4 API's Jan 12, 2027 1.25x cache write pricing affects Carbon, Neon, Helium, and Hydrogen bills—plus exact break-even cache reuse ratios." />
+  <link rel="canonical" href="https://passband-labs-ai-cost-calculator.vercel.app/gemini-cache-impact.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gemini 4 Jan 12, 2027 1.25× Cache Write Cost Calculator" />
+  <meta property="og:description" content="Calculate your exact monthly bill jump on Gemini 4 Carbon, Neon, Helium & Hydrogen before Jan 12, 2027—and find your break-even read/write reuse ratio." />
+  <meta property="og:url" content="https://passband-labs-ai-cost-calculator.vercel.app/gemini-cache-impact.html" />
+  <meta property="og:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-gemini-cache.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gemini 4 Jan 12, 2027 Cache Write Pricing Impact Calculator" />
+  <meta name="twitter:description" content="1.25x cache writes hit Gemini 4 API on Jan 12, 2027 (95% read discount stays). Check your exact break-even reuse ratio in 30 seconds." />
+  <meta name="twitter:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-gemini-cache.png" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">PB</span>
+        <span>Passband Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./">Full Stack</a>
+        <a href="./audit.html">Usage CSV Auditor</a>
+        <a href="./gemini-cache-impact.html" class="active">Jan 12 Gemini Cache</a>
+        <a href="./pricing-feed.html">Verified Rate Cards</a>
+        <a href="./ai-coding-stack-cost.html">Coding Stack</a>
+        <a href="./api-vs-subscription.html">API vs Sub</a>
+        <a href="./multi-agent-stack-cost.html">Multi-Agent</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow warn" id="countdownBadge">Effective Jan 12, 2027 · Verified Google Gemini API Rate Card</div>
+      <h1>Gemini 4 Cache Write 1.25× Impact Calculator</h1>
+      <p class="subtitle">
+        Starting <strong>January 12, 2027</strong>, Google Gemini 4 API (Carbon \$4/\$20, Neon \$3/\$15, Helium/Hydrogen \$1.50/\$7.50)
+        moves prompt cache writes from <strong>1.0× to 1.25×</strong> input pricing while keeping the <strong>95% cache read discount (0.05×)</strong>.
+        Model your read-to-write ratio before your January bill spikes.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="grid-2">
+        <div>
+          <h2>Workload Parameters</h2>
+          <div style="margin-bottom:14px;">
+            <label for="modelSelect">Gemini 4 Model</label>
+            <select id="modelSelect">
+              <option value="gemini-4-carbon">Gemini 4 Carbon ($4.00 in / $20.00 out per 1M)</option>
+              <option value="gemini-4-neon">Gemini 4 Neon ($3.00 in / $15.00 out per 1M)</option>
+              <option value="gemini-4-helium">Gemini 4 Helium ($1.50 in / $7.50 out per 1M)</option>
+              <option value="gemini-4-hydrogen">Gemini 4 Hydrogen ($1.50 in / $7.50 out per 1M)</option>
+            </select>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label for="writesInput">Monthly Cache Write Volume (Millions of Input Tokens)</label>
+            <input id="writesInput" type="number" min="1" step="10" value="250" />
+          </div>
+          <div style="margin-bottom:14px;">
+            <label for="reuseInput">Average Cache Reads per Write (Reuse Ratio <span class="mono">k</span>): <strong id="reuseLabel" class="mono">2.0×</strong></label>
+            <input id="reuseInput" type="range" min="0.2" max="20" step="0.2" value="2.0" />
+          </div>
+          <div>
+            <label for="modeSelect">Cache Write Architecture</label>
+            <select id="modeSelect">
+              <option value="inline">Inline write (1st user request creates cache, k subsequent reads reuse it)</option>
+              <option value="prewarm">Dedicated pre-warm write (separate background write call + k reads)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <h2>Impact Summary</h2>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Pre-Jan 12 Monthly Cost</div>
+              <div class="kpi-value" id="preCost">$0.00</div>
+              <div class="kpi-sub">1.0× write · 0.05× read</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Post-Jan 12 Monthly Cost</div>
+              <div class="kpi-value warn" id="postCost">$0.00</div>
+              <div class="kpi-sub">1.25× write · 0.05× read</div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="kpi-card">
+              <div class="kpi-label">Jan 12 Bill Increase</div>
+              <div class="kpi-value danger" id="deltaCost">+$0.00</div>
+              <div class="kpi-sub" id="deltaPct">+0.0% / mo</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Break-Even Reuse Ratio</div>
+              <div class="kpi-value savings" id="breakEvenVal">0.26×</div>
+              <div class="kpi-sub" id="breakEvenNote">Reads per write to beat uncached</div>
+            </div>
+          </div>
+          <div id="verdictBox" class="callout" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Reuse Ratio Sensitivity Matrix (Pre vs. Post Jan 12, 2027)</h2>
+      <p class="muted" style="font-size:0.86rem; margin-top:-6px;">
+        How your monthly input cache bill scales at different cache reuse levels for the selected model &amp; write volume.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reads per Write (k)</th>
+              <th class="num">Uncached Baseline</th>
+              <th class="num">Pre-Jan 12 (1.0×)</th>
+              <th class="num">Post-Jan 12 (1.25×)</th>
+              <th class="num">Jan 12 Delta</th>
+              <th class="num">Net vs. Uncached</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h3 style="margin:0 0 6px;">Have Real Gemini or OpenAI Logs?</h3>
+        <p class="muted" style="margin:0; max-width:600px; font-size:0.92rem;">
+          Run your full usage CSV through the <strong>100% browser-local Usage Auditor</strong> to measure exact Jan 12 exposure alongside Batch/Flex, &gt;272K cliffs, and routing savings.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="./audit.html">Open Usage CSV Auditor</a>
+        <a class="btn" data-passband-cta="gemini_cache_bundle" href="https://passbandlabs.gumroad.com/l/vnsos">Pro Bundle ($24)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Passband Labs</strong> — Verified against official Google Gemini API pricing (2026-12-21).</div>
+      <div><a href="./pricing-feed.html">View All 10 Provider Rate Cards</a></div>
+    </div>
+  </footer>
+
+  <script src="./assets/analytics.js"></script>
+  <script src="./assets/engine.js"></script>
+  <script>
+    (function () {
+      let pricingData = null;
+      const modelSelect = document.getElementById('modelSelect');
+      const writesInput = document.getElementById('writesInput');
+      const reuseInput = document.getElementById('reuseInput');
+      const reuseLabel = document.getElementById('reuseLabel');
+      const modeSelect = document.getElementById('modeSelect');
+
+      // Live countdown to Jan 12, 2027
+      const now = new Date();
+      const target = new Date('2027-01-12T00:00:00Z');
+      const daysLeft = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      if (daysLeft > 0) {
+        document.getElementById('countdownBadge').textContent = daysLeft + ' Days Until Jan 12, 2027 · Verified Google Gemini API Rate Card';
+      }
+
+      function recalc() {
+        if (!pricingData) return;
+        const w = Math.max(1, Number(writesInput.value || 100));
+        const k = Number(reuseInput.value || 2);
+        const prewarm = modeSelect.value === 'prewarm';
+        reuseLabel.textContent = k.toFixed(1) + '×';
+
+        const r = PassbandEngine.simulateGeminiCache({ model: modelSelect.value, writes: w, readsPerWrite: k, prewarm: prewarm }, pricingData);
+        document.getElementById('preCost').textContent = PassbandEngine.fmtUsd(r.preUsd);
+        document.getElementById('postCost').textContent = PassbandEngine.fmtUsd(r.postUsd);
+        document.getElementById('deltaCost').textContent = '+' + PassbandEngine.fmtUsd(r.deltaUsd);
+        document.getElementById('deltaPct').textContent = '+' + r.deltaPct.toFixed(1) + '% (+' + PassbandEngine.fmtUsd(r.deltaUsd * 12) + '/yr)';
+
+        const be = prewarm ? r.breakEvenPrewarm : r.breakEvenInline;
+        document.getElementById('breakEvenVal').textContent = be.toFixed(2) + '×';
+        document.getElementById('breakEvenNote').textContent = prewarm ? 'Dedicated pre-warm mode' : 'Inline write mode';
+
+        const vbox = document.getElementById('verdictBox');
+        if (r.profitable) {
+          vbox.className = 'callout';
+          vbox.innerHTML = '<strong>Caching still wins after Jan 12:</strong> At ' + k.toFixed(1) + '× reuse, you still save <strong>' +
+            PassbandEngine.fmtUsd(r.netSaveVsUncached) + '/mo</strong> vs uncached input — though Jan 12 trims ' +
+            PassbandEngine.fmtUsd(r.deltaUsd) + '/mo from your margin. Extend TTL or consolidate shared prefixes to raise k.';
+        } else {
+          vbox.className = 'callout danger';
+          vbox.innerHTML = '<strong>Warning — Caching loses money after Jan 12!</strong> At ' + k.toFixed(1) + '× reuse (' +
+            (prewarm ? 'pre-warm' : 'inline') + '), 1.25× write overhead costs <strong>' + PassbandEngine.fmtUsd(Math.abs(r.netSaveVsUncached)) +
+            '/mo MORE</strong> than skipping cache. Disable caching on this endpoint or raise reuse above ' + be.toFixed(2) + '×.';
+        }
+
+        const ratios = [0.25, 0.5, 1.0, 1.5, 2.0, 5.0, 10.0, 25.0];
+        document.getElementById('matrixBody').innerHTML = ratios.map((rk) => {
+          const row = PassbandEngine.simulateGeminiCache({ model: modelSelect.value, writes: w, readsPerWrite: rk, prewarm: prewarm }, pricingData);
+          const badge = row.profitable ? '<span class="badge badge-ok">Saves ' + Math.round((row.netSaveVsUncached / Math.max(1, row.uncachedUsd)) * 100) + '%</span>' : '<span class="badge badge-high">Loses Money</span>';
+          return '<tr><td class="mono">' + rk.toFixed(2) + '×</td><td class="num">' + PassbandEngine.fmtUsd(row.uncachedUsd) +
+            '</td><td class="num">' + PassbandEngine.fmtUsd(row.preUsd) + '</td><td class="num">' + PassbandEngine.fmtUsd(row.postUsd) +
+            '</td><td class="num" style="color:var(--warn);">+' + PassbandEngine.fmtUsd(row.deltaUsd) +
+            '</td><td class="num" style="color:' + (row.profitable ? 'var(--signal)' : 'var(--danger)') + ';">' +
+            (row.profitable ? '-' : '+') + PassbandEngine.fmtUsd(Math.abs(row.netSaveVsUncached)) + '</td><td>' + badge + '</td></tr>';
+        }).join('');
+      }
+
+      [modelSelect, writesInput, reuseInput, modeSelect].forEach((el) => el.addEventListener('input', recalc));
+      PassbandEngine.loadPricing().then((p) => { pricingData = p; recalc(); });
+    })();
+  </script>
+</body>
+</html>

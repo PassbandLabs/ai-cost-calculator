@@ -11,7 +11,9 @@
   <meta property="og:description" content="Calculate monthly and annual spend on AI coding assistants, detect redundant subscriptions, and compute break-even billable hours." />
   <meta property="og:url" content="https://passband-labs-ai-cost-calculator.vercel.app/ai-coding-stack-cost.html" />
   <meta property="og:site_name" content="Passband Labs" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-coding.png" />
+    <meta name="twitter:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-coding.png" />
+    <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,7 +50,7 @@
 <header class="site-header">
   <div class="wrap header-row">
     <p class="kicker">
-      <span class="kicker-tick" aria-hidden="true"></span>
+      <span class="brand-mark" aria-hidden="true">PB</span>
       <a href="./index.html" class="brand-link">Passband Labs</a>
     </p>
     <p class="header-meta">Runs in your browser. No account.</p>
@@ -56,9 +58,12 @@
   <nav class="site-nav" aria-label="Calculators">
     <div class="wrap nav-row">
       <a href="./index.html">Full Stack</a>
+      <a href="./audit.html">Usage CSV Auditor</a>
+      <a href="./gemini-cache-impact.html">Jan 12 Gemini Cache</a>
+      <a href="./pricing-feed.html">Verified Rate Cards</a>
       <a href="./ai-coding-stack-cost.html" aria-current="page">Coding Stack</a>
-      <a href="./api-vs-subscription.html">API vs Subscription</a>
-      <a href="./multi-agent-stack-cost.html">Multi-Agent Stack</a>
+      <a href="./api-vs-subscription.html">API vs Sub</a>
+      <a href="./multi-agent-stack-cost.html">Multi-Agent</a>
     </div>
   </nav>
 </header>
@@ -492,7 +497,7 @@
 </main>
 
 <footer class="site-footer wrap">
-  <p>Passband Labs · <a href="./index.html">Full Stack</a> · <a href="./ai-coding-stack-cost.html">Coding Stack</a> · <a href="./api-vs-subscription.html">API vs Subscription</a> · <a href="./multi-agent-stack-cost.html">Multi-Agent Stack</a></p>
+  <p>Passband Labs · <a href="./index.html">Full Stack</a> · <a href="./audit.html">Usage CSV Auditor</a> · <a href="./gemini-cache-impact.html">Jan 12 Gemini Cache</a> · <a href="./pricing-feed.html">Rate Cards</a> · <a href="./ai-coding-stack-cost.html">Coding Stack</a> · <a href="./api-vs-subscription.html">API vs Sub</a> · <a href="./multi-agent-stack-cost.html">Multi-Agent</a></p>
   <p>Prices checked Dec 2026 — edit any price to match your bill. Your data stays in your browser.</p>
 </footer>
 
@@ -638,7 +643,7 @@
     outBreakevenDaily.textContent = breakevenDailyMinutes.toFixed(1) + ' mins';
     outCostPerSavedHr.textContent = hoursSaved > 0 ? fmtCurrency(costPerSavedHr) : 'N/A';
     outNetValue.textContent = fmtSignCurrency(netValue);
-    outNetValue.style.color = netValue >= 0 ? 'var(--c-accent-dark, #2b6c38)' : 'var(--c-review, #b35900)';
+    outNetValue.style.color = netValue >= 0 ? 'var(--keep, #34d399)' : 'var(--review, #fbbf24)';
     activeToolCount.textContent = selectedToolsCount === 1 ? '1 tool' : selectedToolsCount + ' tools';
 
     // Overlap diagnostics
