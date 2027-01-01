@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 3.8 Flash vs Claude Haiku 5.5 Pricing (2027 Rates)</title>
+  <meta name="description" content="After Gemini 3.8 Flash doubles to $1.50/$7.50 on Jan 1, 2027, Claude Haiku 5.5 ($0.10/$0.50 ≤100K) is up to 91.3% cheaper after tokenizer overhead (93.3% on list rates). See exact migration math." />
+  <link rel="canonical" href="https://passband-labs-ai-cost-calculator.vercel.app/compare/gemini-3-8-flash-vs-claude-haiku-5-5-cost" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Passband Labs" />
+  <meta property="og:title" content="Gemini 3.8 Flash vs Claude Haiku 5.5 Pricing (2027 Rates)" />
+  <meta property="og:description" content="After Gemini 3.8 Flash doubles to $1.50/$7.50 on Jan 1, 2027, Claude Haiku 5.5 ($0.10/$0.50 ≤100K) is up to 91.3% cheaper after tokenizer overhead (93.3% on list rates). See exact migration math." />
+  <meta property="og:url" content="https://passband-labs-ai-cost-calculator.vercel.app/compare/gemini-3-8-flash-vs-claude-haiku-5-5-cost" />
+  <meta property="og:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-home.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gemini 3.8 Flash vs Claude Haiku 5.5 Pricing (2027 Rates)" />
+  <meta name="twitter:description" content="After Gemini 3.8 Flash doubles to $1.50/$7.50 on Jan 1, 2027, Claude Haiku 5.5 ($0.10/$0.50 ≤100K) is up to 91.3% cheaper after tokenizer overhead (93.3% on list rates). See exact migration math." />
+  <meta name="twitter:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-home.png" />
+  <script>(function(){try{var t=localStorage.getItem('pb_theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="stylesheet" href="/assets/seo-pages.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Gemini 3.8 Flash vs Claude Haiku 5.5 Pricing (2027 Rates)",
+  "description": "After Gemini 3.8 Flash doubles to $1.50/$7.50 on Jan 1, 2027, Claude Haiku 5.5 ($0.10/$0.50 ≤100K) is up to 91.3% cheaper after tokenizer overhead (93.3% on list rates). See exact migration math.",
+  "url": "https://passband-labs-ai-cost-calculator.vercel.app/compare/gemini-3-8-flash-vs-claude-haiku-5-5-cost",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "Passband Labs"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Passband Labs"
+  },
+  "mainEntityOfPage": "https://passband-labs-ai-cost-calculator.vercel.app/compare/gemini-3-8-flash-vs-claude-haiku-5-5-cost"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Gemini 3.8 Flash vs Claude Haiku 5.5 Pricing (2027 Rates)",
+  "description": "After Gemini 3.8 Flash doubles to $1.50/$7.50 on Jan 1, 2027, Claude Haiku 5.5 ($0.10/$0.50 ≤100K) is up to 91.3% cheaper after tokenizer overhead (93.3% on list rates). See exact migration math.",
+  "url": "https://passband-labs-ai-cost-calculator.vercel.app/compare/gemini-3-8-flash-vs-claude-haiku-5-5-cost",
+  "brand": {
+    "@type": "Brand",
+    "name": "Passband Labs"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "1.5",
+    "url": "https://passband-labs-ai-cost-calculator.vercel.app/compare/gemini-3-8-flash-vs-claude-haiku-5-5-cost",
+    "description": "USD per 1M Gemini 3.8 Flash input tokens"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Claude Haiku 5.5 cheaper than Gemini 3.8 Flash after January 1, 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. After the Flash increase to $1.50/$7.50, tokenizer-adjusted Haiku 5.5 short-prompt spend is 91.3% lower on a 100M/100M workload."
+      }
+    }
+  ],
+  "url": "https://passband-labs-ai-cost-calculator.vercel.app/compare/gemini-3-8-flash-vs-claude-haiku-5-5-cost"
+}
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">PB</span>
+        <span>Passband Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Full Stack</a>
+        <a href="/audit.html">Usage CSV Auditor</a>
+        <a href="/gemini-cache-impact.html">Jan 12 Gemini Cache</a>
+        <a href="/pricing/" class="active">Pricing Guides</a>
+        <a href="/pricing-feed.html">Verified Rate Cards</a>
+        <a href="/api-vs-subscription.html">API vs Sub</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="true" aria-label="Switch color theme">
+          <span data-theme-icon aria-hidden="true">☀</span>
+          <span data-theme-label>Light</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="container seo-main">
+
+    <section class="hero">
+      <div class="eyebrow warn">2027 rates · Canonical pricing.json</div>
+      <h1>Gemini 3.8 Flash vs. Claude Haiku 5.5: Cost per 1M Tokens (2027)</h1>
+      <p class="subtitle">
+        Following the <strong>2027-01-01</strong> price doubling of
+        <strong data-model-id="gemini-3.8-flash">Gemini 3.8 Flash</strong> to
+        <strong>$1.50 input / $7.50 output per 1M tokens</strong>
+        (<a href="https://ai.google.dev/gemini-api/docs/pricing">Google Gemini pricing</a>),
+        <strong data-model-id="claude-haiku-5.5">Claude Haiku 5.5</strong>
+        (<a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic pricing</a>)
+        undercuts Gemini 3.8 Flash by <strong>15x on short prompts</strong>
+        and <strong>3x on long prompts</strong>.
+      </p>
+    </section>
+    <section class="card">
+      <h2>Rate comparison (effective January 1, 2027)</h2>
+      <div class="table-wrap">
+          <table>
+            <thead><tr><th>Pricing dimension</th><th>Gemini 3.8 Flash (2027+)</th><th>Claude Haiku 5.5 (≤100K)</th><th>Claude Haiku 5.5 (&gt;100K)</th></tr></thead>
+            <tbody>
+            <tr><td>Input / 1M tokens</td><td>$1.50</td><td>$0.10 (-93.3%)</td><td>$0.50 (-66.7%)</td></tr>
+            <tr><td>Output / 1M tokens</td><td>$7.50</td><td>$0.50 (-93.3%)</td><td>$2.50 (-66.7%)</td></tr>
+            <tr><td>Context window</td><td>1M tokens (flat)</td><td>Up to 100K Claude tokens</td><td>&gt;100K up to 1M tokens</td></tr>
+            <tr><td>Tokenizer adjustment</td><td>Baseline (1.0x)</td><td>~30% more tokens (4.7+)</td><td>~30% more tokens (4.7+)</td></tr>
+            </tbody>
+          </table>
+        </div>
+    </section>
+    <section class="card">
+      <h2>100M baseline input + 100M baseline output spend</h2>
+      <ul class="seo-list">
+        <li><strong>Gemini 3.8 Flash (starting Jan 1, 2027):</strong> $150.00 input + $750.00 output = <strong>$900.00</strong>.</li>
+        <li><strong>Claude Haiku 5.5 (prompts ≤100K Claude tokens):</strong> 130M × $0.10 + 130M × $0.50 = <strong>$78.00</strong> (<strong>saves $822.00 / 91.3%</strong>).</li>
+        <li><strong data-model-id="claude-haiku-5.5-long">Claude Haiku 5.5 (prompts &gt;100K Claude tokens):</strong> 130M × $0.50 + 130M × $2.50 = <strong>$390.00</strong> (<strong>saves $510.00 / 56.7%</strong>).</li>
+      </ul>
+    </section>
+    <section class="card">
+        <h2>Related pricing guides</h2>
+        <ul class="seo-related">
+          <li><a href="/pricing/gemini-3-8-flash-price-increase-2027">Gemini 3.8 Flash price increase 2027</a></li>
+          <li><a href="/pricing/claude-haiku-5-5-cost-per-1m-tokens">Claude Haiku 5.5 cost per 1M tokens</a></li>
+          <li><a href="/compare/claude-fable-5-2-vs-gemini-4-carbon-cost">Claude Fable 5.2 vs Gemini 4 Carbon</a></li>
+        </ul>
+      </section>
+    <section class="cta-strip">
+        <div>
+          <h3 style="margin:0 0 6px;">Next steps and cost guardrails</h3>
+          <p class="muted" style="margin:0; max-width:640px; font-size:0.92rem;">
+            Model your exact input/output mix in the free calculator, then lock the result into CI with the Team AI Spend Audit.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/">Free AI Cost Calculator</a>
+          <a class="btn" href="/api-vs-subscription.html?model=claude-haiku-5.5">Model a Flash-to-Haiku migration</a>
+          <a class="btn btn-accent" data-passband-cta="team_audit" href="https://passbandlabs.gumroad.com/l/flxtah">$79 Team AI Spend Audit</a>
+          <a class="btn" href="https://github.com/PassbandLabs/ai-pricing-and-limits">Pricing tracker repo</a>
+        </div>
+      </section>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Passband Labs</strong> · Rates computed at build time from <a href="https://github.com/PassbandLabs/ai-pricing-and-limits">ai-pricing-and-limits</a>.</div>
+      <div><a href="/">AI Cost Calculator</a> · <a href="/pricing/">Pricing guides</a> · <a href="https://passbandlabs.gumroad.com/l/flxtah" data-passband-cta="team_audit">$79 Team AI Spend Audit</a></div>
+    </div>
+  </footer>
+  <script src="/assets/analytics.js"></script>
+  <script src="/assets/theme.js"></script>
+</body>
+</html>

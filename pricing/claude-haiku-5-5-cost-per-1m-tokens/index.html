@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Haiku 5.5 Pricing: Cost per 1M &amp; &gt;100K Context Cliff</title>
+  <meta name="description" content="Claude Haiku 5.5 costs $0.10/$0.50 per MTok up to 100K tokens, then jumps 5x to $0.50/$2.50 above 100K. Factor in the 30% tokenizer overhead before migrating." />
+  <link rel="canonical" href="https://passband-labs-ai-cost-calculator.vercel.app/pricing/claude-haiku-5-5-cost-per-1m-tokens" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Passband Labs" />
+  <meta property="og:title" content="Claude Haiku 5.5 Pricing: Cost per 1M &amp; &gt;100K Context Cliff" />
+  <meta property="og:description" content="Claude Haiku 5.5 costs $0.10/$0.50 per MTok up to 100K tokens, then jumps 5x to $0.50/$2.50 above 100K. Factor in the 30% tokenizer overhead before migrating." />
+  <meta property="og:url" content="https://passband-labs-ai-cost-calculator.vercel.app/pricing/claude-haiku-5-5-cost-per-1m-tokens" />
+  <meta property="og:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-home.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Claude Haiku 5.5 Pricing: Cost per 1M &amp; &gt;100K Context Cliff" />
+  <meta name="twitter:description" content="Claude Haiku 5.5 costs $0.10/$0.50 per MTok up to 100K tokens, then jumps 5x to $0.50/$2.50 above 100K. Factor in the 30% tokenizer overhead before migrating." />
+  <meta name="twitter:image" content="https://passband-labs-ai-cost-calculator.vercel.app/assets/og/og-home.png" />
+  <script>(function(){try{var t=localStorage.getItem('pb_theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="stylesheet" href="/assets/seo-pages.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Claude Haiku 5.5 Pricing: Cost per 1M & >100K Context Cliff",
+  "description": "Claude Haiku 5.5 costs $0.10/$0.50 per MTok up to 100K tokens, then jumps 5x to $0.50/$2.50 above 100K. Factor in the 30% tokenizer overhead before migrating.",
+  "url": "https://passband-labs-ai-cost-calculator.vercel.app/pricing/claude-haiku-5-5-cost-per-1m-tokens",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "Passband Labs"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Passband Labs"
+  },
+  "mainEntityOfPage": "https://passband-labs-ai-cost-calculator.vercel.app/pricing/claude-haiku-5-5-cost-per-1m-tokens"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Claude Haiku 5.5 Pricing: Cost per 1M & >100K Context Cliff",
+  "description": "Claude Haiku 5.5 costs $0.10/$0.50 per MTok up to 100K tokens, then jumps 5x to $0.50/$2.50 above 100K. Factor in the 30% tokenizer overhead before migrating.",
+  "url": "https://passband-labs-ai-cost-calculator.vercel.app/pricing/claude-haiku-5-5-cost-per-1m-tokens",
+  "brand": {
+    "@type": "Brand",
+    "name": "Passband Labs"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "USD",
+    "price": "0.1",
+    "url": "https://passband-labs-ai-cost-calculator.vercel.app/pricing/claude-haiku-5-5-cost-per-1m-tokens",
+    "description": "USD per 1M input tokens for prompts ≤100K"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the Claude Haiku 5.5 100K pricing cliff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prompts at or below 100K tokens bill at $0.10/$0.50. Prompts above 100K bill at $0.50/$2.50 per MTok."
+      }
+    }
+  ],
+  "url": "https://passband-labs-ai-cost-calculator.vercel.app/pricing/claude-haiku-5-5-cost-per-1m-tokens"
+}
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">PB</span>
+        <span>Passband Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Full Stack</a>
+        <a href="/audit.html">Usage CSV Auditor</a>
+        <a href="/gemini-cache-impact.html">Jan 12 Gemini Cache</a>
+        <a href="/pricing/" class="active">Pricing Guides</a>
+        <a href="/pricing-feed.html">Verified Rate Cards</a>
+        <a href="/api-vs-subscription.html">API vs Sub</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="true" aria-label="Switch color theme">
+          <span data-theme-icon aria-hidden="true">☀</span>
+          <span data-theme-label>Light</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="container seo-main">
+
+    <section class="hero">
+      <div class="eyebrow warn">100K prompt cliff · Canonical rate card</div>
+      <h1>Claude Haiku 5.5 Cost per 1M Tokens</h1>
+      <p class="subtitle">
+        Per <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic's official pricing schedule</a>,
+        Claude Haiku 5.5 lists at
+        <strong data-model-id="claude-haiku-5.5">$0.10 input / $0.50 output per MTok</strong>
+        on short prompts, and it is the current Claude model with a <strong>100K token pricing cliff</strong>
+        billed as <span data-model-id="claude-haiku-5.5-long">claude-haiku-5.5-long</span>.
+      </p>
+    </section>
+    <section class="card">
+      <h2>Short vs. long context pricing cliff</h2>
+      <div class="table-wrap">
+          <table>
+            <thead><tr><th>Prompt context length</th><th>Input / MTok</th><th>Output / MTok</th><th>Batch input / output</th><th>Cache hit</th></tr></thead>
+            <tbody>
+            <tr><td>≤ 100K tokens</td><td>$0.10</td><td>$0.50</td><td>$0.05 / $0.25</td><td>$0.01 / MTok</td></tr>
+            <tr><td>&gt; 100K tokens</td><td>$0.50 (5x)</td><td>$2.50 (5x)</td><td>$0.25 / $1.25</td><td>$0.05 / MTok</td></tr>
+            </tbody>
+          </table>
+        </div>
+    </section>
+    <section class="card">
+      <h2>Watch the two hidden multipliers: 100K cliff + 30% tokenizer overhead</h2>
+      <p>
+        Because Claude 4.7+ models generate ~30% more tokens per string than legacy tokenizers, a prompt that
+        measures <strong>78,000 tokens</strong> in OpenAI or Gemini tokenizers expands to
+        ~101,400 Claude tokens—crossing the 100K boundary and triggering
+        the 5x rate jump across the entire request.
+      </p>
+      <ul class="seo-list">
+        <li><strong>100M baseline input + 50M baseline output (all requests ≤100K Claude tokens):</strong> 130M × $0.10 + 65M × $0.50 = <strong>$45.50 total</strong>.</li>
+        <li><strong>Same volume if prompts cross 100K Claude tokens:</strong> 130M × $0.50 + 65M × $2.50 = <strong>$227.50 total</strong> (+400% jump).</li>
+      </ul>
+    </section>
+    <section class="card">
+        <h2>Related pricing guides</h2>
+        <ul class="seo-related">
+          <li><a href="/compare/gemini-3-8-flash-vs-claude-haiku-5-5-cost">Gemini 3.8 Flash vs Claude Haiku 5.5</a></li>
+          <li><a href="/pricing/claude-fable-5-2-cost-per-1m-tokens">Claude Fable 5.2 cost per 1M tokens</a></li>
+          <li><a href="/pricing/claude-opus-5-6-cost-per-1m-tokens">Claude Opus 5.6 cost per 1M tokens</a></li>
+        </ul>
+      </section>
+    <section class="cta-strip">
+        <div>
+          <h3 style="margin:0 0 6px;">Next steps and cost guardrails</h3>
+          <p class="muted" style="margin:0; max-width:640px; font-size:0.92rem;">
+            Model your exact input/output mix in the free calculator, then lock the result into CI with the Team AI Spend Audit.
+          </p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/">Free AI Cost Calculator</a>
+          <a class="btn" href="/api-vs-subscription.html?model=claude-haiku-5.5">Test Haiku 5.5 prompt cost</a>
+          <a class="btn btn-accent" data-passband-cta="team_audit" href="https://passbandlabs.gumroad.com/l/flxtah">$79 Team AI Spend Audit</a>
+          <a class="btn" href="https://github.com/PassbandLabs/ai-pricing-and-limits">Pricing tracker repo</a>
+        </div>
+      </section>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Passband Labs</strong> · Rates computed at build time from <a href="https://github.com/PassbandLabs/ai-pricing-and-limits">ai-pricing-and-limits</a>.</div>
+      <div><a href="/">AI Cost Calculator</a> · <a href="/pricing/">Pricing guides</a> · <a href="https://passbandlabs.gumroad.com/l/flxtah" data-passband-cta="team_audit">$79 Team AI Spend Audit</a></div>
+    </div>
+  </footer>
+  <script src="/assets/analytics.js"></script>
+  <script src="/assets/theme.js"></script>
+</body>
+</html>
