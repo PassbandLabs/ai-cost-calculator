@@ -72,6 +72,7 @@
         <a href="./index.html">Full Stack</a>
         <a href="./audit.html">Usage CSV Auditor</a>
         <a href="./gemini-cache-impact.html">Jan 12 Gemini Cache</a>
+        <a href="./pricing/">Pricing Guides</a>
         <a href="./pricing-feed.html">Verified Rate Cards</a>
         <a href="./ai-coding-stack-cost.html">Coding Stack</a>
         <a href="./api-vs-subscription.html" aria-current="page">API vs Sub</a>
@@ -756,8 +757,30 @@
       subPwrEl.addEventListener('input', () => calculate(true));
       subMaxEl.addEventListener('input', () => calculate(true));
 
+      function applyQueryModel() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const raw = params.get('model') || (params.get('compare') || '').split(',')[0];
+          if (!raw) return;
+          const aliases = {
+            helium: 'gemini-helium',
+            hydrogen: 'gemini-hydrogen',
+            'gemini-4-carbon': 'gemini-carbon',
+            'gemini-4-helium': 'gemini-helium',
+            'gemini-4-hydrogen': 'gemini-hydrogen'
+          };
+          const id = aliases[raw] || raw;
+          const option = presetSelect.querySelector('option[value="' + CSS.escape(id) + '"]');
+          if (option) {
+            presetSelect.value = id;
+            handlePresetChange();
+          }
+        } catch (_) {}
+      }
+
       window.passbandLoadPricing().then((result) => {
         applyCatalog(result && result.data);
+        applyQueryModel();
         calculate(false);
       });
     })();

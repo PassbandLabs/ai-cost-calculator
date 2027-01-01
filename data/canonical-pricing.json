@@ -1,0 +1,892 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-28",
+  "maintainer": "Passband Labs",
+  "currency": "USD",
+  "token_price_unit": "per_1m_tokens",
+  "providers": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/pricing",
+          "covers": ["api"]
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/pricing",
+          "covers": ["consumer"]
+        }
+      ],
+      "consumer_plans": [
+        {
+          "id": "free",
+          "name": "Free",
+          "product": "ChatGPT",
+          "price": { "usd": 0, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "go",
+          "name": "Go",
+          "product": "ChatGPT",
+          "price": { "usd": 8, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "plus",
+          "name": "Plus",
+          "product": "ChatGPT",
+          "price": { "usd": 20, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "pro",
+          "name": "Pro",
+          "product": "ChatGPT",
+          "price": { "usd_min": 100, "usd_max": 500, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "product": "ChatGPT",
+          "price": { "usd_min": 20, "usd_max": 25, "period": "month", "unit": "seat" },
+          "verification": "verified"
+        }
+      ],
+      "api_models": [
+        {
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "input_usd_per_1m": 8,
+          "output_usd_per_1m": 40,
+          "verification": "verified"
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "name": "GPT-6.2 Sol",
+          "input_usd_per_1m": 2,
+          "output_usd_per_1m": 10,
+          "verification": "verified"
+        },
+        {
+          "id": "gpt-6-luna",
+          "name": "GPT-6 Luna",
+          "input_usd_per_1m": 0.1,
+          "output_usd_per_1m": 0.5,
+          "verification": "verified"
+        }
+      ],
+      "other_rates": [],
+      "limits": {
+        "short_context_tokens_max": 272000,
+        "context_note": "Short context is at or below 272K tokens (272,000). Context above 272K uses the long-context multiplier."
+      },
+      "modifiers": [
+        {
+          "id": "long-context",
+          "label": "Long context",
+          "applies_when": "context_tokens > 272000",
+          "input_multiplier": 2,
+          "output_multiplier": 1.5,
+          "verification": "verified"
+        },
+        {
+          "id": "batch",
+          "label": "Batch",
+          "discount_fraction": 0.5,
+          "note": "50% off. This snapshot does not split the discount between input and output.",
+          "verification": "verified"
+        },
+        {
+          "id": "cached-input",
+          "label": "Cached input",
+          "discount_fraction": 0.95,
+          "applies_to": ["cached_input"],
+          "verification": "verified"
+        }
+      ],
+      "deltas": [
+        {
+          "id": "chatgpt-business-fast-mode-promo",
+          "status": "scheduled",
+          "effective_through": "2026-12-31",
+          "summary": "ChatGPT Business Fast-mode promo ends 2026-12-31; 2x rate applies after.",
+          "source": "https://learn.chatgpt.com/docs/pricing",
+          "verification": "verified"
+        },
+        {
+          "id": "openai-sites-overages",
+          "status": "scheduled",
+          "effective_on": "2027-02-01",
+          "summary": "OpenAI Sites hosting remains free through 2027-01-31; usage is shown starting 2027-01-01 and metered overages above monthly allowances are billed from 2027-02-01.",
+          "source": "https://learn.chatgpt.com/docs/pricing",
+          "verification": "verified"
+        },
+        {
+          "id": "openai-ultrafast-promo",
+          "status": "scheduled",
+          "effective_through": "2027-02-28",
+          "effective_on": "2027-03-01",
+          "multiplier": 6,
+          "summary": "GPT-6.2 Astra and Sol Ultrafast 3x Standard promo ends 2027-02-28; 6x Standard applies starting 2027-03-01.",
+          "source": "https://developers.openai.com/api/docs/pricing",
+          "verification": "verified"
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "covers": ["api", "limits"]
+        },
+        {
+          "url": "https://claude.com/pricing",
+          "covers": ["consumer", "limits"]
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+          "covers": ["api"]
+        }
+      ],
+      "consumer_plans": [
+        {
+          "id": "free",
+          "name": "Free",
+          "product": "Claude",
+          "price": { "usd": 0, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "pro",
+          "name": "Pro",
+          "product": "Claude",
+          "price": {
+            "usd": 20,
+            "usd_monthly_billed_annually": 17,
+            "period": "month"
+          },
+          "verification": "verified"
+        },
+        {
+          "id": "max",
+          "name": "Max",
+          "product": "Claude",
+          "price": { "usd": 100, "period": "month" },
+          "includes": {
+            "usage_multiplier": 5,
+            "usage_multiplier_vs": "pro",
+            "api_credits_usd_per_month": 100
+          },
+          "verification": "verified"
+        },
+        {
+          "id": "ultra",
+          "name": "Ultra",
+          "product": "Claude",
+          "price": { "usd": 200, "period": "month" },
+          "includes": {
+            "usage_multiplier": 10,
+            "usage_multiplier_vs": "pro",
+            "usage_window": "week",
+            "five_hour_limit": false,
+            "api_credits_usd_per_month": 200
+          },
+          "verification": "verified"
+        },
+        {
+          "id": "team",
+          "name": "Team",
+          "product": "Claude",
+          "price": { "usd_min": 20, "usd_max": 125, "period": "month" },
+          "verification": "verified"
+        }
+      ],
+      "api_models": [
+        {
+          "id": "claude-fable-5.2",
+          "name": "Claude Fable 5.2",
+          "input_usd_per_1m": 8,
+          "output_usd_per_1m": 40,
+          "cache_write_5m_usd_per_1m": 10,
+          "cache_write_1h_usd_per_1m": 16,
+          "cache_hit_usd_per_1m": 0.2,
+          "fast_input_usd_per_1m": 16,
+          "fast_output_usd_per_1m": 80,
+          "verification": "verified",
+          "last_verified": "2026-12-24"
+        },
+        {
+          "id": "claude-opus-5.6",
+          "name": "Claude Opus 5.6",
+          "input_usd_per_1m": 4,
+          "output_usd_per_1m": 20,
+          "cache_write_5m_usd_per_1m": 5,
+          "cache_write_1h_usd_per_1m": 8,
+          "cache_hit_usd_per_1m": 0.2,
+          "fast_input_usd_per_1m": 8,
+          "fast_output_usd_per_1m": 40,
+          "verification": "verified",
+          "last_verified": "2026-12-28"
+        },
+        {
+          "id": "claude-sonnet-5.6",
+          "name": "Claude Sonnet 5.6",
+          "input_usd_per_1m": 2,
+          "output_usd_per_1m": 10,
+          "cache_write_5m_usd_per_1m": 2.5,
+          "cache_write_1h_usd_per_1m": 4,
+          "cache_hit_usd_per_1m": 0.1,
+          "verification": "verified",
+          "last_verified": "2026-12-28"
+        },
+        {
+          "id": "claude-haiku-5.5",
+          "name": "Claude Haiku 5.5 (<=100K prompts)",
+          "input_usd_per_1m": 0.1,
+          "output_usd_per_1m": 0.5,
+          "cache_write_5m_usd_per_1m": 0.125,
+          "cache_write_1h_usd_per_1m": 0.2,
+          "cache_hit_usd_per_1m": 0.01,
+          "prompt_length_condition": "prompts <= 100000",
+          "verification": "verified",
+          "last_verified": "2026-12-24"
+        },
+        {
+          "id": "claude-haiku-5.5-long",
+          "name": "Claude Haiku 5.5 (>100K prompts)",
+          "input_usd_per_1m": 0.5,
+          "output_usd_per_1m": 2.5,
+          "cache_write_5m_usd_per_1m": 0.625,
+          "cache_write_1h_usd_per_1m": 1.0,
+          "cache_hit_usd_per_1m": 0.05,
+          "prompt_length_condition": "prompts > 100000",
+          "verification": "verified",
+          "last_verified": "2026-12-24"
+        },
+        {
+          "id": "claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "input_usd_per_1m": 4,
+          "output_usd_per_1m": 20,
+          "cache_write_5m_usd_per_1m": 5,
+          "cache_write_1h_usd_per_1m": 8,
+          "cache_hit_usd_per_1m": 0.2,
+          "fast_input_usd_per_1m": 8,
+          "fast_output_usd_per_1m": 40,
+          "verification": "verified",
+          "last_verified": "2026-12-24"
+        },
+        {
+          "id": "claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "input_usd_per_1m": 2,
+          "output_usd_per_1m": 10,
+          "cache_write_5m_usd_per_1m": 2.5,
+          "cache_write_1h_usd_per_1m": 4,
+          "cache_hit_usd_per_1m": 0.1,
+          "verification": "verified",
+          "last_verified": "2026-12-24"
+        }
+      ],
+      "other_rates": [],
+      "limits": {
+        "context_tokens_max": 1000000,
+        "context_note": "Up to 1M tokens. Claude Haiku 5.5 prompts >100K tokens bill at 5x the <=100K tier."
+      },
+      "modifiers": [
+        {
+          "id": "batch",
+          "label": "Batch",
+          "discount_fraction": 0.5,
+          "note": "50% off input and output tokens.",
+          "verification": "verified"
+        },
+        {
+          "id": "cache-write-5m",
+          "label": "5-minute cache write",
+          "multiplier": 1.25,
+          "applies_to": ["cache_write_5m"],
+          "verification": "verified"
+        },
+        {
+          "id": "cache-write-1h",
+          "label": "1-hour cache write",
+          "multiplier": 2.0,
+          "applies_to": ["cache_write_1h"],
+          "verification": "verified"
+        },
+        {
+          "id": "cache-hit",
+          "label": "Cache hit / read",
+          "note": "0.025x on Fable 5.2 ($0.20/1M), 0.05x on Opus 5.6/5.5 ($0.20/1M) and Sonnet 5.6/5.5 ($0.10/1M), 0.1x on Haiku 5.5 ($0.01/1M <=100K, $0.05/1M >100K).",
+          "verification": "verified"
+        },
+        {
+          "id": "fast-mode",
+          "label": "Fast mode",
+          "multiplier": 2.0,
+          "note": "2x input/output on Fable 5.2 ($16/$80), Opus 5.6 ($8/$40), and Opus 5.5 ($8/$40).",
+          "verification": "verified"
+        },
+        {
+          "id": "haiku-long-prompt",
+          "label": "Haiku 5.5 >100K prompt tier",
+          "applies_when": "prompt_tokens > 100000",
+          "multiplier": 5.0,
+          "note": "Haiku 5.5 prompts >100K bill at 5x the <=100K tier ($0.50/$2.50 per 1M).",
+          "verification": "verified"
+        }
+      ],
+      "deltas": [],
+      "notes": "API rates verified 2026-12-24 against platform.claude.com/docs/en/about-claude/pricing; Opus 5.6 ($4/$20, cache read $0.20, 5m write $5, 1h write $8) and Sonnet 5.6 ($2/$10) confirmed 2026-12-28 against platform.claude.com/docs/en/models/opus-5-6/overview. Legacy models (prior generations): Opus 4.1/4 $15/$75; Opus 5/4.8/4.7/4.6/4.5 $5/$25; Sonnet 4.6/4.5/4 $3/$15; Sonnet 5 $2/$10; Haiku 4.5 $1/$5. Max and Ultra include monthly API credits on the consumer plans above."
+    },
+    {
+      "id": "google",
+      "name": "Google Gemini",
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/pricing",
+          "covers": ["api", "limits"]
+        }
+      ],
+      "consumer_plans": [],
+      "api_models": [
+        {
+          "id": "gemini-4-carbon",
+          "name": "Gemini 4 Carbon",
+          "input_usd_per_1m": 4,
+          "output_usd_per_1m": 20,
+          "verification": "verified"
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "input_usd_per_1m": 3,
+          "output_usd_per_1m": 15,
+          "verification": "verified"
+        },
+        {
+          "id": "helium",
+          "name": "Helium",
+          "input_usd_per_1m": 1.5,
+          "output_usd_per_1m": 7.5,
+          "verification": "verified"
+        },
+        {
+          "id": "hydrogen",
+          "name": "Hydrogen",
+          "input_usd_per_1m": 1.5,
+          "output_usd_per_1m": 7.5,
+          "verification": "verified"
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "input_usd_per_1m": 0.75,
+          "output_usd_per_1m": 3.75,
+          "verification": "verified"
+        }
+      ],
+      "other_rates": [],
+      "limits": {
+        "context_tokens_max": 1000000,
+        "context_note": "1M tokens."
+      },
+      "modifiers": [
+        {
+          "id": "batch",
+          "label": "Batch",
+          "discount_fraction": 0.5,
+          "note": "50% off. This snapshot does not split the discount between input and output.",
+          "verification": "verified"
+        },
+        {
+          "id": "flex",
+          "label": "Flex",
+          "discount_fraction": 0.5,
+          "note": "50% off. This snapshot does not split the discount between input and output.",
+          "verification": "verified"
+        },
+        {
+          "id": "priority",
+          "label": "Priority",
+          "multiplier": 1.8,
+          "note": "1.8x. This snapshot does not split the multiplier between input and output.",
+          "verification": "verified"
+        },
+        {
+          "id": "cache-read",
+          "label": "Cache read",
+          "discount_fraction": 0.95,
+          "applies_to": ["cached_input"],
+          "note": "95% discount on cache reads. Stated with the scheduled cache-write change; this snapshot does not give the read discount its own effective date.",
+          "verification": "verified"
+        }
+      ],
+      "deltas": [
+        {
+          "id": "cache-write-price",
+          "status": "scheduled",
+          "effective_on": "2027-01-12",
+          "multiplier": 1.25,
+          "applies_to": ["cache_write"],
+          "summary": "Cache writes are priced at 1.25x starting 2027-01-12.",
+          "verification": "verified"
+        },
+        {
+          "id": "gemini-3.8-flash-price-increase",
+          "status": "scheduled",
+          "effective_through": "2026-12-31",
+          "effective_on": "2027-01-01",
+          "multiplier": 2,
+          "summary": "Gemini 3.8 Flash input and output prices double starting 2027-01-01: $0.75 / $3.75 through 2026-12-31, then $1.50 / $7.50 per 1M tokens. Context caching rises from $0.075 to $0.15 per 1M tokens, and cache storage from $0.50 to $1.00 per 1M tokens per hour.",
+          "source": "https://ai.google.dev/gemini-api/docs/pricing",
+          "verification": "verified"
+        }
+      ],
+      "notes": "API prices only. Consumer subscriptions are not part of this snapshot."
+    },
+    {
+      "id": "xai",
+      "name": "xAI",
+      "sources": [
+        {
+          "url": "https://docs.x.ai/docs/models",
+          "covers": ["api", "consumer", "limits"]
+        }
+      ],
+      "consumer_plans": [
+        {
+          "id": "consumer",
+          "name": "Consumer",
+          "product": "Grok",
+          "price": { "usd_min": 0, "usd_max": 200, "period": "month" },
+          "verification": "verified",
+          "notes": "Published as a $0–$200 per month range, without separate tier names in this snapshot."
+        }
+      ],
+      "api_models": [
+        {
+          "id": "grok-4.7",
+          "name": "Grok 4.7",
+          "input_usd_per_1m": 2,
+          "output_usd_per_1m": 6,
+          "context_tokens": 500000,
+          "verification": "verified"
+        }
+      ],
+      "other_rates": [
+        {
+          "id": "voice-sts",
+          "name": "Voice STS",
+          "usd": 0.08,
+          "unit": "minute",
+          "verification": "verified"
+        }
+      ],
+      "limits": {
+        "context_tokens_max": 500000,
+        "context_note": "500K tokens on Grok 4.7."
+      },
+      "modifiers": [],
+      "deltas": []
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "sources": [
+        {
+          "url": "https://www.perplexity.ai/hub/pricing",
+          "covers": ["consumer"]
+        }
+      ],
+      "consumer_plans": [
+        {
+          "id": "free",
+          "name": "Free",
+          "product": "Perplexity",
+          "price": { "usd": 0, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "pro",
+          "name": "Pro",
+          "product": "Perplexity",
+          "price": {
+            "usd_monthly_billed_annually": 17,
+            "period": "month",
+            "billing": "annual"
+          },
+          "verification": "verified"
+        },
+        {
+          "id": "max",
+          "name": "Max",
+          "product": "Perplexity",
+          "price": {
+            "usd_monthly_billed_annually": 167,
+            "period": "month",
+            "billing": "annual"
+          },
+          "verification": "verified"
+        }
+      ],
+      "api_models": [],
+      "other_rates": [],
+      "limits": {},
+      "modifiers": [],
+      "deltas": [],
+      "notes": "Pro and Max are the monthly price when billed annually. Month-to-month rates are not in this snapshot. Per-token API rates are not in this snapshot."
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor / Grok Build (The X Subscription)",
+      "sources": [
+        {
+          "url": "https://docs.grok.com/x-subscription/pricing",
+          "covers": ["consumer"]
+        },
+        {
+          "url": "https://docs.grok.com/build/agents-window/account/teams/pricing",
+          "covers": ["teams"]
+        },
+        {
+          "url": "https://www.cursor.com/pricing",
+          "covers": ["legacy"]
+        }
+      ],
+      "consumer_plans": [
+        {
+          "id": "x-subscription-free",
+          "name": "Free",
+          "product": "The X Subscription (Grok Build)",
+          "price": { "usd": 0, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "x-subscription-plus",
+          "name": "Plus",
+          "product": "The X Subscription (Grok Build)",
+          "price": { "usd": 8, "usd_annual": 80, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "x-subscription-premium",
+          "name": "Premium",
+          "product": "The X Subscription (Grok Build)",
+          "price": { "usd": 30, "usd_annual": 300, "period": "month" },
+          "verification": "verified",
+          "notes": "Third-party models (Claude/GPT/Gemini) bill at API list price from prepaid credit from request #1."
+        },
+        {
+          "id": "x-subscription-super",
+          "name": "Super",
+          "product": "The X Subscription (Grok Build)",
+          "price": { "usd": 100, "usd_annual": 1000, "period": "month" },
+          "verification": "verified",
+          "notes": "Third-party models (Claude/GPT/Gemini) bill at API list price from prepaid credit from request #1."
+        },
+        {
+          "id": "x-subscription-ultra",
+          "name": "Ultra",
+          "product": "The X Subscription (Grok Build)",
+          "price": { "usd": 200, "usd_annual": 2000, "period": "month" },
+          "verification": "verified",
+          "notes": "Third-party models (Claude/GPT/Gemini) bill at API list price from prepaid credit from request #1."
+        },
+        {
+          "id": "grok-build-teams-30",
+          "name": "Teams ($30/seat)",
+          "product": "Grok Build Teams",
+          "price": { "usd": 30, "period": "month", "unit": "seat", "billing": "monthly_only" },
+          "verification": "verified",
+          "notes": "Monthly only. Third-party models bill at API list price from prepaid credit from request #1 plus $0.25/MTok on eligible third-party requests."
+        },
+        {
+          "id": "grok-build-teams-100",
+          "name": "Teams ($100/seat)",
+          "product": "Grok Build Teams",
+          "price": { "usd": 100, "period": "month", "unit": "seat", "billing": "monthly_only" },
+          "verification": "verified",
+          "notes": "Monthly only. Third-party models bill at API list price from prepaid credit from request #1 plus $0.25/MTok on eligible third-party requests."
+        },
+        {
+          "id": "grok-build-teams-200",
+          "name": "Teams ($200/seat)",
+          "product": "Grok Build Teams",
+          "price": { "usd": 200, "period": "month", "unit": "seat", "billing": "monthly_only" },
+          "verification": "verified",
+          "notes": "Monthly only. Third-party models bill at API list price from prepaid credit from request #1 plus $0.25/MTok on eligible third-party requests."
+        },
+        {
+          "id": "hobby-legacy",
+          "name": "Hobby (Legacy)",
+          "product": "Cursor (Legacy)",
+          "legacy": true,
+          "price": { "usd": 0, "period": "month" },
+          "verification": "verified",
+          "notes": "Legacy plan (existing customers only)."
+        },
+        {
+          "id": "start-india-legacy",
+          "name": "Start (India, Legacy)",
+          "product": "Cursor (Legacy)",
+          "legacy": true,
+          "price": { "inr": 649, "period": "month" },
+          "verification": "verified",
+          "notes": "Legacy India-only plan (existing customers only)."
+        },
+        {
+          "id": "pro-legacy",
+          "name": "Pro (Legacy)",
+          "product": "Cursor (Legacy)",
+          "legacy": true,
+          "price": { "usd": 20, "period": "month" },
+          "verification": "verified",
+          "notes": "Legacy plan (existing customers only)."
+        },
+        {
+          "id": "pro-plus-legacy",
+          "name": "Pro+ (Legacy)",
+          "product": "Cursor (Legacy)",
+          "legacy": true,
+          "price": { "usd": 60, "period": "month" },
+          "verification": "verified",
+          "notes": "Legacy plan (existing customers only)."
+        },
+        {
+          "id": "ultra-legacy",
+          "name": "Ultra (Legacy)",
+          "product": "Cursor (Legacy)",
+          "legacy": true,
+          "price": { "usd": 200, "period": "month" },
+          "verification": "verified",
+          "notes": "Legacy plan (existing customers only)."
+        },
+        {
+          "id": "teams-standard-legacy",
+          "name": "Teams Standard (Legacy)",
+          "product": "Cursor (Legacy)",
+          "legacy": true,
+          "price": { "usd": 40, "period": "month", "unit": "seat" },
+          "verification": "verified",
+          "notes": "Legacy plan (existing customers only)."
+        },
+        {
+          "id": "teams-premium-legacy",
+          "name": "Teams Premium (Legacy)",
+          "product": "Cursor (Legacy)",
+          "legacy": true,
+          "price": { "usd": 120, "period": "month", "unit": "seat" },
+          "verification": "verified",
+          "notes": "Legacy plan (existing customers only)."
+        }
+      ],
+      "api_models": [],
+      "other_rates": [
+        {
+          "id": "grok-build-teams-3p-surcharge",
+          "name": "Grok Build Teams third-party model surcharge",
+          "usd": 0.25,
+          "unit": "per_1m_tokens",
+          "verification": "verified",
+          "notes": "Added on eligible third-party requests on top of API list price from prepaid credit."
+        }
+      ],
+      "limits": {},
+      "modifiers": [],
+      "deltas": [],
+      "notes": "Verified 2026-12-24; unified consumer tiers ($0/$8/$30/$100/$200) re-checked 2026-12-28. New self-serve plans are The X Subscription (Grok Build): Free $0, Plus $8/mo ($80/yr), Premium $30/mo ($300/yr), Super $100/mo ($1,000/yr), Ultra $200/mo ($2,000/yr); Teams $30/$100/$200 per seat/mo monthly only. Legacy Cursor plans remain for existing customers only."
+    },
+    {
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "sources": [
+        {
+          "url": "https://github.com/features/copilot/plans",
+          "covers": ["consumer"]
+        }
+      ],
+      "consumer_plans": [
+        {
+          "id": "free",
+          "name": "Free",
+          "product": "GitHub Copilot",
+          "price": { "usd": 0, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "pro",
+          "name": "Pro",
+          "product": "GitHub Copilot",
+          "price": { "usd": 10, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "pro-plus",
+          "name": "Pro+",
+          "product": "GitHub Copilot",
+          "price": { "usd": 39, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "max",
+          "name": "Max",
+          "product": "GitHub Copilot",
+          "price": { "usd": 100, "period": "month" },
+          "verification": "verified"
+        }
+      ],
+      "api_models": [],
+      "other_rates": [],
+      "limits": {},
+      "modifiers": [],
+      "deltas": [
+        {
+          "id": "copilot-fusion-promo",
+          "status": "active",
+          "effective_through": "2026-12-31",
+          "discount_fraction": 0.3,
+          "summary": "Copilot Fusion is 30% off through 2026-12-31.",
+          "verification": "verified"
+        }
+      ]
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "sources": [
+        {
+          "url": "https://www.notion.com/pricing",
+          "covers": ["consumer", "limits"]
+        }
+      ],
+      "consumer_plans": [
+        {
+          "id": "free",
+          "name": "Free",
+          "product": "Notion",
+          "price": { "usd": 0, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "plus",
+          "name": "Plus",
+          "product": "Notion",
+          "price": { "usd": 10, "period": "month" },
+          "verification": "verified"
+        },
+        {
+          "id": "business",
+          "name": "Business",
+          "product": "Notion",
+          "price": { "usd": 20, "period": "month", "unit": "seat" },
+          "includes": {
+            "standard_ai_credits_per_seat_month": 1500,
+            "select_ai_credits_per_seat_month": 500
+          },
+          "verification": "verified"
+        },
+        {
+          "id": "enterprise",
+          "name": "Enterprise",
+          "product": "Notion",
+          "price": { "label": "custom" },
+          "verification": "verified"
+        }
+      ],
+      "api_models": [],
+      "other_rates": [],
+      "limits": {
+        "context_note": "Business includes 1,500 Standard AI credits and 500 Select AI credits per seat per month."
+      },
+      "modifiers": [],
+      "deltas": []
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "sources": [
+        {
+          "url": "https://openrouter.ai/models",
+          "covers": ["api"]
+        },
+        {
+          "url": "https://openrouter.ai/pricing",
+          "covers": ["api", "fees"]
+        }
+      ],
+      "consumer_plans": [
+        {
+          "id": "payg",
+          "name": "Pay as you go",
+          "product": "OpenRouter",
+          "price": { "label": "pass_through" },
+          "verification": "verified"
+        }
+      ],
+      "api_models": [
+        {
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
+          "input_usd_per_1m": 1.5,
+          "output_usd_per_1m": 7.5,
+          "role": "pass_through_benchmark",
+          "verification": "verified"
+        },
+        {
+          "id": "mistral-5-flash",
+          "name": "Mistral 5 Flash",
+          "input_usd_per_1m": 0.084,
+          "output_usd_per_1m": 0.24,
+          "role": "pass_through_benchmark",
+          "verification": "verified"
+        },
+        {
+          "id": "intellect-4",
+          "name": "INTELLECT-4",
+          "input_usd_per_1m": 0.1,
+          "output_usd_per_1m": 0.4,
+          "role": "pass_through_benchmark",
+          "verification": "verified"
+        }
+      ],
+      "other_rates": [],
+      "limits": {},
+      "modifiers": [
+        {
+          "id": "token-markup",
+          "label": "Token markup",
+          "multiplier": 1,
+          "note": "No token markup; model inference bills at provider list price.",
+          "verification": "verified"
+        },
+        {
+          "id": "credit-purchase-fee-standard",
+          "label": "Credit purchase fee (Standard)",
+          "note": "5.5% fee charged at credit purchase on Standard.",
+          "verification": "verified"
+        },
+        {
+          "id": "credit-purchase-fee-business",
+          "label": "Credit purchase fee (Business)",
+          "note": "8% fee charged at credit purchase on Business.",
+          "verification": "verified"
+        },
+        {
+          "id": "byok-fee",
+          "label": "BYOK fee",
+          "note": "BYOK includes $25,000/month of list-price inference with no fee, then 5% applies.",
+          "verification": "verified"
+        }
+      ],
+      "deltas": [],
+      "notes": "Verified 2026-12-28 against https://openrouter.ai/pricing: no token markup (provider list price), 5.5% Standard / 8% Business credit-purchase fee charged at credit purchase, and BYOK $25,000/month list-price inference with no fee then 5%. API model rates above are pay-as-you-go pass-through benchmarks from the model catalog, not a complete price list. Gemini Helium is listed at the same $1.50 / $7.50 per 1M rate as Helium under Google Gemini."
+    }
+  ]
+}

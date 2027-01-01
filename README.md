@@ -10,6 +10,7 @@ Four browser calculators for AI subscription and API spend. Nothing is uploaded.
 | [`ai-coding-stack-cost.html`](ai-coding-stack-cost.html) | Coding seats (Claude, ChatGPT, Copilot, Windsurf, Replit) plus direct API spend and overlap warnings. |
 | [`api-vs-subscription.html`](api-vs-subscription.html) | Break-even between token rates and flat $20 / $100 / $200 subscriptions. |
 | [`multi-agent-stack-cost.html`](multi-agent-stack-cost.html) | Solo operator stack split across seats, API, and local hardware. |
+| [`pricing/`](pricing/) | Programmatic SEO pricing and comparison pages. Rates are computed at build time from the canonical tracker. |
 
 Pro Bundle checkout is **$24**: <https://passbandlabs.gumroad.com/l/vnsos>. Spend Tracker is $9: <https://passbandlabs.gumroad.com/l/dldrdm>. The storefront is <https://passbandlabs.gumroad.com/>. Same host, other product slugs: `tscro`, `vbydut`, `lpxsqd`, `sdrakh`.
 
@@ -46,6 +47,18 @@ fs.writeFileSync("data/pricing.fallback.js",
   "(function (root) {\n  root.PASSBAND_PRICING = " + data.trim() + ";\n})(typeof globalThis !== \"undefined\" ? globalThis : this);\n");
 '
 ```
+
+## Canonical SEO pricing pages
+
+The `/pricing/*` and `/compare/*` guides read [`data/canonical-pricing.json`](data/canonical-pricing.json), vendored from [PassbandLabs/ai-pricing-and-limits](https://github.com/PassbandLabs/ai-pricing-and-limits) `data/pricing.json`. Refresh that file, then rebuild:
+
+```bash
+npm run sync-pricing
+npm run build
+npm test
+```
+
+The build applies scheduled deltas whose `effective_on` date has arrived (including the 2027-01-01 Gemini 3.8 Flash doubling) and fails if a page references a missing model id or field.
 
 ## Local preview
 

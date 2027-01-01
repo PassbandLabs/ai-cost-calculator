@@ -1,0 +1,10 @@
+{
+  "name": "ai-cost-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-pricing": "node scripts/sync-canonical-pricing.mjs",
+    "build": "node scripts/build-seo-pages.mjs",
+    "test": "node --test tests/seo-pages.test.mjs"
+  }
+}
